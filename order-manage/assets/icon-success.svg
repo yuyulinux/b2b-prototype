@@ -1,0 +1,19 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="81.5" height="81.5" viewBox="0 0 81.5 81.5" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="success">
+<circle id="Oval Copy 3" cx="43.5" cy="43.5" r="38" fill="#F03742" fill-opacity="0.1"/>
+<path id="Shape (Stroke)" fill-rule="evenodd" clip-rule="evenodd" d="M15.9646 7.77431C22.538 2.89042 30.6851 0 39.5 0C61.3152 0 79 17.6848 79 39.5C79 61.3152 61.3152 79 39.5 79C38.1193 79 37 77.8807 37 76.5C37 75.1193 38.1193 74 39.5 74C58.5538 74 74 58.5538 74 39.5C74 20.4462 58.5538 5 39.5 5C31.7954 5 24.6872 7.5226 18.9466 11.7878C17.8383 12.6112 16.2723 12.3803 15.4489 11.272C14.6254 10.1637 14.8563 8.59775 15.9646 7.77431ZM3.20657 23.8864C3.75278 22.6183 5.22356 22.0331 6.49163 22.5794C7.75971 23.1256 8.34489 24.5963 7.79868 25.8644C5.9985 30.0437 5 34.652 5 39.5C5 54.8614 15.0414 67.884 28.9248 72.3497C30.2392 72.7725 30.962 74.1807 30.5392 75.4951C30.1165 76.8095 28.7082 77.5323 27.3938 77.1095C11.5036 71.9983 0 57.0959 0 39.5C0 33.9593 1.14228 28.6788 3.20657 23.8864Z" fill="#F03742"/>
+<g id="Mask Copy 4" filter="url(#filter0_d_0_36)">
+<path d="M53.0259 26.5L35.1464 44.3784L23.9818 33.1514L20.5 36.793L33.4017 49.7701C33.8838 50.2528 34.5151 50.5 35.1426 50.5C35.7701 50.5 36.3937 50.2528 36.8796 49.7701L56.5 30.1494L53.0259 26.5Z" fill="#F03742"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_d_0_36" x="20.5" y="26.5" width="37" height="28" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dx="1" dy="4"/>
+<feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_36"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_36" result="shape"/>
+</filter>
+</defs>
+</svg>

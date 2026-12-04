@@ -1,0 +1,458 @@
+/* ============================================================
+   b2b 點點簽 — 入口＆流程
+   設計來源：Figma「b2b 點點簽入口＆流程」🚧 exploration
+   色票／字級／圓角／欄高皆取自 get_design_context 回傳的設計 token
+   斷點：980
+   ============================================================ */
+
+:root{
+  --red:        #f03742;   /* Red-500　品牌紅：主按鈕、必填星號、標題紅條、選中頁籤 */
+  --red-dark:   #d92d38;   /* 主按鈕 hover */
+  --text:       #222222;   /* Slate-500　內文 */
+  --muted:      #999999;   /* Slate-200　placeholder、次要文字 */
+  --line:       #dddddd;   /* Stone-300　框線、分隔線 */
+  --line-dark:  #bbbbbb;   /* Stone-400　勾選框外框 */
+  --link:       #1a8cff;   /* 表格內的連結藍 */
+  --bg:         #ffffff;
+  --head-bg:    #4a4a4a;   /* 表頭底色 */
+  --nav-red:    #d0021b;   /* 頂部深紅導覽列 */
+  --radius:     5px;
+  --input-h:    40px;
+  --bp:         980px;     /* 斷點 */
+}
+
+*{ box-sizing:border-box; }
+/* 作者的 display 會蓋掉瀏覽器預設的 [hidden]{display:none}，統一補強 */
+[hidden]{ display:none !important; }
+
+body{
+  margin:0;
+  font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  font-size:14px; line-height:22px; color:var(--text);
+  background:#fff;
+}
+a{ color:var(--link); text-decoration:none; }
+a:hover{ text-decoration:underline; }
+img{ display:block; border:0; max-width:100%; }
+button{ font-family:inherit; }
+
+.container{ width:1200px; max-width:calc(100% - 32px); margin:0 auto; }
+
+/* ============================================================
+   1. 頁首
+   ============================================================ */
+.topbar{ background:var(--nav-red); }
+.topbar .inner{
+  display:flex; align-items:center; justify-content:flex-end; gap:18px;
+  height:32px; font-size:13px;
+}
+.topbar a{ color:#fff; white-space:nowrap; }
+.topbar a:hover{ text-decoration:underline; }
+
+.header{ border-bottom:1px solid var(--line); }
+.header .inner{ display:flex; align-items:center; gap:40px; height:72px; }
+.header .logo img{ height:40px; width:auto; }
+.header .nav{ display:flex; align-items:center; gap:22px; font-size:15px; }
+.header .nav a{ color:var(--text); white-space:nowrap; }
+.header .nav a.caret::after{
+  content:""; display:inline-block; width:0; height:0; margin-left:5px;
+  border:4px solid transparent; border-top-color:#888; vertical-align:middle;
+}
+
+.crumb{ padding:12px 0; font-size:13px; color:var(--muted); }
+.crumb a{ color:var(--muted); }
+
+/* ============================================================
+   2. 搜尋面板
+   ============================================================ */
+.panel{
+  border:1px solid var(--line); border-top:3px solid var(--red);
+  border-radius:0 0 var(--radius) var(--radius);
+  padding:16px; margin-bottom:18px;
+}
+.panel .tabs{ display:flex; align-items:center; gap:8px; margin-bottom:14px; }
+.panel .tab{
+  height:34px; padding:0 22px; border:1px solid var(--line);
+  border-radius:var(--radius); background:#fff; color:var(--text);
+  font-size:14px; cursor:pointer;
+}
+.panel .tab.is-on{ background:var(--red); border-color:var(--red); color:#fff; }
+.panel .req{ color:var(--red); font-size:13px; margin-left:4px; }
+.panel .right{ margin-left:auto; font-size:13px; }
+
+.panel .row{ display:flex; flex-wrap:wrap; gap:10px; align-items:flex-end; }
+.fld{
+  border:1px solid var(--line); border-radius:var(--radius);
+  padding:6px 10px; min-width:0; background:#fff;
+}
+.fld .lbl{ display:block; font-size:13px; color:var(--text); }
+.fld .lbl .req{ color:var(--red); margin-left:2px; }
+.fld .val{ display:flex; align-items:center; gap:6px; color:var(--text); }
+.fld .val .sep{ color:var(--muted); }
+.fld.date{ flex:1 1 300px; }
+.fld.ord{ flex:1 1 300px; }
+.fld.sel{ flex:1 1 170px; }
+.fld.sel .val{ color:var(--muted); }
+
+.search-go{
+  width:56px; height:56px; border:0; border-radius:var(--radius);
+  background:var(--red); color:#fff; font-size:20px; cursor:pointer;
+}
+.search-go:hover{ background:var(--red-dark); }
+
+.panel .opts{ display:flex; align-items:center; gap:18px; margin-top:12px; font-size:13px; }
+
+/* 勾選框：20x20、1px #bbb、圓角 2 */
+.check{ display:inline-flex; align-items:center; gap:5px; cursor:pointer; }
+.check input{ position:absolute; opacity:0; width:0; height:0; }
+.check .box{
+  width:20px; height:20px; flex:0 0 20px;
+  border:1px solid var(--line-dark); border-radius:2px; background:#fff;
+  display:inline-flex; align-items:center; justify-content:center;
+}
+.check .box img{ width:16px; height:16px; opacity:0; }
+.check input:checked + .box{ border-color:var(--red); }
+.check input:checked + .box img{ opacity:1; }
+.check input:focus-visible + .box{ outline:2px solid var(--red); outline-offset:1px; }
+
+/* ============================================================
+   3. 訂單表格
+   ============================================================ */
+.count{ font-size:14px; margin:0 0 8px; }
+
+.tablewrap{ overflow-x:auto; }
+table.orders{ width:100%; border-collapse:collapse; font-size:13px; }
+table.orders thead th{
+  background:var(--head-bg); color:#fff; font-weight:400;
+  padding:9px 6px; white-space:nowrap; text-align:center;
+}
+table.orders td{
+  padding:14px 6px; border-bottom:1px solid var(--line);
+  text-align:center; vertical-align:middle;
+}
+/* 聚焦列：只框住整列的外緣。左右的 inset 陰影只能畫在頭尾兩欄，
+   畫在每個 td 上會讓每一欄之間都出現直線 */
+table.orders tr.is-focus td{
+  border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+}
+table.orders tr.is-focus td:first-child{ box-shadow:inset 1px 0 0 var(--line); }
+table.orders tr.is-focus td:last-child{ box-shadow:inset -1px 0 0 var(--line); }
+.amount{ color:var(--red); white-space:nowrap; }
+.owe{ white-space:nowrap; }
+.note-mini{ display:block; font-size:12px; color:var(--muted); white-space:nowrap; }
+
+.docs{ display:flex; flex-direction:column; gap:3px; align-items:center; white-space:nowrap; }
+.docs a{ color:var(--link); }
+.docs .contract{ display:inline-flex; align-items:center; gap:5px; }
+
+/* 契約書狀態：膠囊標籤，高 20px、四角全圓；未簽＝紅、已簽＝灰 */
+.tag-unsigned,.tag-signed{
+  display:inline-flex; align-items:center; height:20px; padding:0 8px; border-radius:10px;
+  font-size:12px; line-height:1; white-space:nowrap; box-sizing:border-box;
+}
+.tag-unsigned{ background:#ffe9ea; color:var(--red); }
+.tag-signed{ background:#f0f0f0; color:var(--muted); }
+
+.btn-card{
+  display:block; width:68px; margin:0 auto 6px;
+  border:1px solid var(--red); border-radius:var(--radius);
+  background:#fff; color:var(--red); font-size:13px; line-height:26px;
+  cursor:pointer;
+}
+.btn-card:hover{ background:#fff5f5; }
+
+.pager{ display:flex; align-items:center; justify-content:center; gap:14px; padding:28px 0; font-size:14px; }
+.pager a{ color:var(--text); }
+.pager .on{
+  display:inline-block; min-width:28px; height:28px; line-height:28px;
+  border-radius:var(--radius); background:var(--red); color:#fff; text-align:center;
+}
+
+/* ============================================================
+   4. 頁尾
+   ============================================================ */
+.footlinks{ background:#eef1f4; }
+.footlinks .inner{
+  display:flex; justify-content:center; gap:56px; height:52px;
+  align-items:center; font-size:14px;
+}
+.footlinks a{ color:var(--text); }
+.footmain{ background:#f7f7f7; padding:26px 0; font-size:13px; line-height:24px; }
+.footmain .inner{ display:flex; gap:48px; }
+.footmain .addr{ flex:0 0 300px; }
+.footmain .tel dl{ display:flex; gap:12px; margin:0 0 4px; }
+.footmain .tel dt{ flex:0 0 110px; color:var(--text); }
+.footcopy{ background:#f7f7f7; border-top:1px solid var(--line); }
+.footcopy .inner{ display:flex; align-items:center; height:50px; font-size:13px; }
+
+/* ============================================================
+   5. 契約書 Lightbox
+   設計實測：寬 790、圓角 5、標題 16/24 bold、內距 15
+   ============================================================ */
+.mask{
+  position:fixed; inset:0; background:rgba(0,0,0,.5);
+  display:none; align-items:center; justify-content:center; z-index:100;
+  padding:20px;
+}
+.mask.is-open{ display:flex; }
+
+.lightbox{
+  background:#fff; border-radius:var(--radius);
+  width:790px; max-width:100%; max-height:calc(100vh - 40px);
+  display:flex; flex-direction:column;
+}
+.lb-head{ display:flex; align-items:center; }
+.lb-head h2{
+  flex:1; margin:0; padding:8px 10px 0 15px;
+  font-size:16px; line-height:24px; font-weight:700; color:var(--text);
+}
+.lb-close{
+  width:40px; height:40px; flex:0 0 40px; border:0; background:none;
+  display:flex; align-items:center; justify-content:center; cursor:pointer;
+}
+.lb-close img{ width:25px; height:25px; }
+
+/* 頁籤：底線式，選中 3px 紅底線 */
+.lb-tabs{ display:flex; border-bottom:1px solid var(--line); margin:0 15px; }
+.lb-tab{
+  height:40px; padding:10px 15px; border:0; background:none;
+  font-size:14px; line-height:22px; color:var(--text); cursor:pointer;
+  border-bottom:3px solid transparent; margin-bottom:-1px;
+}
+.lb-tab.is-on{ color:var(--red); border-bottom-color:var(--red); }
+.lb-tab:focus{ outline:none; }
+.lb-tab:focus-visible{ outline:2px solid var(--red); outline-offset:-2px; }
+.lightbox:focus{ outline:none; }
+
+.lb-body{ padding:15px; overflow-y:auto; flex:1; }
+.lb-panel{ display:none; }
+.lb-panel.is-on{ display:block; }
+
+/* 區塊標題：紅條 6.7x22.3 圓角 4 ＋ 16px 粗體 ＋ 灰色說明 */
+.sec{ margin-bottom:30px; }
+.sec:last-child{ margin-bottom:0; }
+.sec-head{ display:flex; align-items:center; gap:10px; margin-bottom:15px; }
+.sec-head .bar{
+  width:7px; height:22px; flex:0 0 7px;
+  background:var(--red); border-radius:4px;
+}
+.sec-head h3{ margin:0; font-size:16px; line-height:24px; font-weight:700; }
+.sec-head .note{ display:inline-flex; align-items:center; gap:5px; color:var(--text); }
+.sec-head .note .i{
+  width:16px; height:16px; flex:0 0 16px; border-radius:50%;
+  border:1px solid var(--muted); color:var(--muted);
+  font-size:11px; line-height:14px; text-align:center;
+}
+
+.pax{ display:flex; flex-wrap:wrap; gap:20px; }
+
+.form-row{ display:flex; gap:10px; margin-bottom:10px; }
+.form-row:last-child{ margin-bottom:0; }
+.field{ flex:1 1 0; min-width:0; display:flex; flex-direction:column; gap:5px; }
+.field.half{ flex:0 0 calc(50% - 5px); }
+.field > label{ font-size:14px; line-height:22px; }
+.field > label .req{ color:var(--red); margin-left:2px; }
+
+.input, .select{
+  height:var(--input-h); width:100%;
+  border:1px solid var(--line); border-radius:var(--radius);
+  padding:0 10px; font-size:14px; line-height:22px; color:var(--text);
+  font-family:inherit; background:#fff;
+}
+.input::placeholder{ color:var(--muted); }
+.input:focus, .select:focus{ outline:none; border-color:var(--text); }   /* focus 框線 #222222 */
+.select{
+  appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%23222' stroke-width='1.6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 10px center;
+  padding-right:30px;
+}
+.select.placeholder{ color:var(--muted); }
+.tel{ display:flex; gap:10px; }
+.tel .select{ width:110px; flex:0 0 110px; }
+
+/* 動作列 */
+.lb-actions{
+  display:flex; gap:10px; justify-content:center;
+  padding:15px; border-top:1px solid var(--line);
+}
+.btn{
+  height:40px; width:126px; border-radius:var(--radius);
+  font-size:16px; line-height:24px; cursor:pointer;
+}
+.btn-ghost{ border:1px solid var(--red); background:#fff; color:var(--red); }
+.btn-ghost:hover{ background:#fff5f5; }
+.btn-solid{ border:1px solid var(--red); background:var(--red); color:#fff; }
+.btn-solid:hover{ background:var(--red-dark); border-color:var(--red-dark); }
+
+/* D／M 版專屬按鈕：用斷點切換，不用 JS 量視窗寬度 */
+.d-only{ display:inline-flex; align-items:center; justify-content:center; }
+.m-only{ display:none; }
+
+/* ── 欄位錯誤狀態 ───────────────────────────────── */
+.field.has-error .input,
+.field.has-error .select{ border-color:var(--red); }
+.err-msg{ display:none; color:var(--red); font-size:12px; line-height:18px; }
+.field.has-error .err-msg{ display:block; }
+
+/* ── 表單鎖住（方案 B 用）──────────────────────────── */
+.is-locked .input,
+.is-locked .select{ background:#f5f5f5; color:#666; pointer-events:none; }
+.is-locked .check{ pointer-events:none; opacity:.7; }
+
+/* ── 按鈕 loading ────────────────────────────────── */
+.btn[disabled]{ opacity:.65; cursor:not-allowed; }
+.btn .spin{
+  display:none; width:14px; height:14px; margin-right:6px;
+  border:2px solid rgba(255,255,255,.45); border-top-color:#fff; border-radius:50%;
+  animation:spin .7s linear infinite; vertical-align:-2px;
+}
+.btn.is-loading .spin{ display:inline-block; }
+@keyframes spin{ to{ transform:rotate(360deg); } }
+
+/* ── 建立成功：結果區 ──────────────────────────────
+   依 Figma 方案 A（node 112:3435）：圖示 65、標題 Arial Bold 18/28、
+   說明 14/22、分隔線、簽署人資訊（標籤 #666／值 #222）、
+   兩個圓角 10 外框 16 內距的區塊。A／B 兩案共用這個元件 */
+.result{ display:flex; flex-direction:column; align-items:center; gap:15px; }
+.result .succ-icon{ width:65px; height:65px; flex:0 0 65px; }
+.result .succ-text{ display:flex; flex-direction:column; align-items:center; gap:5px; text-align:center; }
+.result .succ-text .t{
+  margin:0; font-family:Arial,sans-serif; font-weight:700;
+  font-size:18px; line-height:28px; color:var(--text);
+}
+.result .succ-text .d{ margin:0; font-size:14px; line-height:22px; color:var(--text); }
+
+.result .rbody{
+  display:flex; flex-direction:column; gap:25px;
+  width:100%; padding:0 25px; border-top:1px solid var(--line); padding-top:25px;
+}
+.result .who{ display:flex; gap:15px; font-size:14px; line-height:22px; }
+.result .who .k{ color:#666666; }
+.result .who .v{ color:var(--text); }
+.result .who div{ display:flex; flex-direction:column; }
+
+/* ── 方案 B：結果區接在表單下方，所以排版與 A 不同 ──────
+   1. 上方表單已顯示簽署人與手機，這裡不重複
+   2. 成功標題改橫式：圖示在左、文字在右靠左對齊 */
+.result.is-b{
+  display:grid; grid-template-columns:auto 1fr;
+  align-items:center; column-gap:15px; row-gap:20px;
+  margin-top:25px;
+}
+.result.is-b .succ-icon{ width:48px; height:48px; flex:none; }
+.result.is-b .succ-text{ align-items:flex-start; text-align:left; }
+.result.is-b .who{ display:none; }
+.result.is-b .rbody{ grid-column:1 / -1; }
+
+.rbox{
+  border:1px solid var(--line); border-radius:10px; padding:16px;
+  display:flex; gap:10px; align-items:flex-end;
+}
+.rbox .main{ flex:1 1 0; min-width:0; display:flex; flex-direction:column; gap:12px; }
+.rbox .ttl{ margin:0; font-size:16px; line-height:24px; font-weight:700; color:var(--text); }
+.rbox .sub{ margin:0; font-size:14px; line-height:22px; color:#666666; }
+.rbox .input{ background:#f1f1f1; }
+.rbox .btn{ flex:0 0 auto; width:auto; padding:0 15px; font-size:16px; }
+
+/* ── 原型切換器（非產品 UI，刻意用深灰與產品的紅區隔）────── */
+.proto{
+  position:fixed; left:16px; bottom:16px; z-index:300;
+  display:flex; align-items:center; gap:8px;
+  background:rgba(34,34,34,.92); color:#fff;
+  padding:8px 12px; border-radius:20px;
+  font-size:13px; line-height:20px;
+}
+.proto .cap{ color:#bbb; }
+.proto .sw{ display:flex; background:rgba(255,255,255,.14); border-radius:12px; padding:2px; }
+.proto .sw button{
+  border:0; background:none; color:#ddd; cursor:pointer;
+  font-size:13px; line-height:20px; padding:0 10px; border-radius:10px;
+}
+.proto .sw button.is-on{ background:#fff; color:#222; font-weight:700; }
+.proto .hint{ color:#bbb; font-size:12px; }
+
+/* ── Toast ──────────────────────────────────────── */
+.toast{
+  position:fixed; left:50%; bottom:40px; transform:translateX(-50%) translateY(12px);
+  background:rgba(34,34,34,.92); color:#fff; font-size:14px; line-height:22px;
+  padding:10px 20px; border-radius:var(--radius); z-index:200;
+  opacity:0; pointer-events:none; transition:opacity .2s ease, transform .2s ease;
+}
+.toast.is-on{ opacity:1; transform:translateX(-50%) translateY(0); }
+
+/* 查看契約：定型化契約書 */
+.contract-doc{
+  border:1px solid var(--line); border-radius:var(--radius);
+  padding:0 0 16px; font-size:13px; line-height:21px;
+}
+.contract-doc .doc-title{
+  background:var(--red); color:#fff; text-align:center;
+  font-size:15px; font-weight:700; line-height:34px; margin:0;
+}
+.contract-doc .doc-meta{ text-align:right; color:var(--text); padding:8px 16px 0; font-size:12px; }
+.contract-doc .doc-party{
+  border:1px solid var(--line); margin:10px 16px; padding:10px 12px; font-size:12px; line-height:24px;
+}
+.contract-doc .doc-body{ padding:0 16px; }
+.contract-doc h4{ margin:14px 0 4px; font-size:13px; }
+.contract-doc p{ margin:0 0 8px; }
+.contract-doc .hl{ color:var(--red); }
+
+/* ============================================================
+   6. 斷點 980
+   ============================================================ */
+@media (max-width:980px){
+  .container{ max-width:calc(100% - 24px); }
+
+  .topbar .inner{ overflow-x:auto; justify-content:flex-start; }
+  .header .inner{ height:56px; gap:16px; }
+  .header .logo img{ height:32px; }
+  .header .nav{ overflow-x:auto; gap:16px; font-size:14px; }
+
+  /* 搜尋面板改單欄 */
+  .panel .row{ flex-direction:column; align-items:stretch; }
+  .fld.date, .fld.ord, .fld.sel{ flex:0 0 auto; width:100%; }
+  .search-go{ width:100%; height:44px; }
+  .panel .opts{ flex-wrap:wrap; gap:10px 18px; }
+
+  /* 表格改卡片：每列一張卡，欄名用 data-label 帶出 */
+  .tablewrap{ overflow:visible; }
+  table.orders thead{ display:none; }
+  table.orders, table.orders tbody, table.orders tr, table.orders td{ display:block; width:100%; }
+  table.orders tr{
+    border:1px solid var(--line); border-radius:var(--radius);
+    margin-bottom:12px; padding:4px 0;
+  }
+  table.orders tr.is-focus td{ box-shadow:none; border-top:0; }
+  table.orders td{
+    border-bottom:0; text-align:right; padding:7px 12px;
+    display:flex; align-items:flex-start; justify-content:space-between; gap:12px;
+  }
+  table.orders td::before{
+    content:attr(data-label); flex:0 0 auto;
+    color:var(--muted); font-size:12px; text-align:left;
+  }
+  table.orders td:empty{ display:none; }
+  .docs{ align-items:flex-end; }
+  .btn-card{ width:auto; min-width:68px; margin:0 0 6px auto; padding:0 10px; }
+
+  /* Lightbox 滿版 */
+  .mask{ padding:0; align-items:stretch; }
+  .lightbox{ width:100%; max-width:none; max-height:none; height:100%; border-radius:0; }
+  .form-row{ flex-direction:column; gap:10px; }
+  .field.half{ flex:0 0 auto; }
+  .pax{ gap:12px 20px; }
+  .lb-actions .btn{ flex:1 1 0; width:auto; }
+  .proto{ left:8px; right:8px; bottom:8px; justify-content:center; }
+  .proto .hint{ display:none; }
+  .d-only{ display:none; }
+  .m-only{ display:inline-flex; align-items:center; justify-content:center; }
+  /* 結果區：區塊內改上下排列、按鈕滿版 */
+  .result .rbody{ padding:0; padding-top:20px; gap:20px; }
+  .rbox{ flex-direction:column; align-items:stretch; gap:12px; }
+  .rbox .btn{ width:100%; }
+  .footmain .inner{ flex-direction:column; gap:20px; }
+  .footmain .addr{ flex:0 0 auto; }
+  .footlinks .inner{ gap:0; justify-content:space-between; height:auto; padding:12px 0; flex-wrap:wrap; }
+}

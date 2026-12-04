@@ -1,0 +1,109 @@
+/* 訂單列表光箱（2026/11/10 統一成「旅客名單」光箱的規則，數值都是 4 的倍數）
+   遮罩 Black-70、垂直置中上下留 12；外框白底圓角 8
+   標題列高 40、標題 Bold 16/24；關閉鈕 40×40（Close Bold 25px）在右上角
+   內容區內距 16，內容超過可視高度時只有內容區捲動
+   按鈕放底部固定區（上下左右 16，設計稿 15→16），置中；高 40、圓角 8、字 14/22、最小寬 112；輸入框圓角 8（2026/11/12 使用者指定，同按鈕）
+   寬度：統一 792（Figma 內文型光箱 790 → 4 的倍數）
+   對照設計稿：Figma b2b 點點簽入口＆流程 node 221:3061「內文型光箱」 */
+.lbx{
+  --lion-red-400:#F35963; --lion-red-500:#F03742; --lion-red-600:#BB0400; --lion-red-100:#FDEBEC;
+  --lion-black-70:rgba(64,70,68,.70);
+  --lion-slate-500:#222222; --lion-slate-400:#444444; --lion-slate-300:#666666; --lion-slate-200:#999999;
+  --lion-stone-400:#BBBBBB; --lion-stone-300:#DDDDDD;
+  --lion-nature-500:#F1F1F1; --lion-nature-400:#F5F5F5; --lion-nature-300:#F7F7F7;
+  font-family:"Noto Sans TC",sans-serif; color:var(--lion-slate-500); font-size:14px; line-height:22px; text-align:left;
+}
+.lbx *{ box-sizing:border-box; }
+
+/* 遮罩與外框 */
+.lbx .lbx-mask{ position:fixed; inset:0; z-index:2000; display:none; align-items:center; justify-content:center; padding:12px 0; background:var(--lion-black-70); }
+.lbx .lbx-mask.lbx-on{ display:flex; }
+.lbx .mdl{ position:relative; display:flex; flex-direction:column; width:792px; max-width:calc(100% - 32px); max-height:calc(100vh - 24px); max-height:calc(100dvh - 24px); background:#fff; border-radius:8px; }
+
+/* 標題列＋關閉鈕 */
+.lbx .mdl-h{ flex:none; display:flex; align-items:flex-start; height:40px; padding:8px 40px 8px 16px; }
+.lbx .mdl-h .lbx-t{ font-size:16px; line-height:24px; font-weight:700; color:var(--lion-slate-500); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.lbx .mdl-x{ position:absolute; top:0; right:0; display:flex; align-items:center; justify-content:center; width:40px; height:40px; padding:0; border:0; background:none; cursor:pointer; }
+.lbx .mdl-x img{ display:block; width:24px; height:24px; }   /* 設計系統 Function/Close Bold */
+
+/* 內容區 */
+.lbx .mdl-b{ flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; padding:16px; }
+.lbx .mdl-b > :first-child{ margin-top:0; }
+.lbx .mdl-b > :last-child{ margin-bottom:0; }
+.lbx .mdl-b::-webkit-scrollbar{ width:8px; height:8px; }
+.lbx .mdl-b::-webkit-scrollbar-thumb{ background:var(--lion-stone-300); border-radius:8px; }
+
+/* 底部按鈕區：置中 */
+.lbx .mdl-f{ flex:none; display:flex; justify-content:center; gap:12px; padding:16px; border-radius:0 0 8px 8px; }
+.lbx .lbx-btn{ min-width:112px; height:40px; padding:0 16px; border:0; border-radius:8px; font:inherit; font-size:14px; line-height:22px; cursor:pointer; }
+.lbx .lbx-btn.red{ background:var(--lion-red-500); color:#fff; }
+.lbx .lbx-btn.red:hover:not(:disabled){ background:var(--lion-red-400); }
+.lbx .lbx-btn.red:active:not(:disabled){ background:var(--lion-red-600); }
+.lbx .lbx-btn.line{ background:#fff; border:1px solid var(--lion-stone-400); color:var(--lion-slate-400); }
+.lbx .lbx-btn:disabled{ opacity:.45; cursor:not-allowed; }
+
+/* 訂單編號（同旅客名單：放內容區第一行，14/22） */
+.lbx .lbx-ord{ margin-bottom:16px; font-size:14px; line-height:22px; }
+
+/* 欄位：標籤 14/22、* 間距 4、標籤到輸入框 4（5→4）、欄位間距 12（10→12） */
+.lbx .fld{ margin-top:12px; }
+.lbx .lbx-ord + .fld{ margin-top:0; }
+.lbx .lbx-lbl{ display:block; margin-bottom:4px; }
+.lbx .lbx-lbl i{ margin-left:4px; color:var(--lion-red-500); font-style:normal; }
+.lbx .inp{ width:100%; height:40px; padding:0 12px; border:1px solid var(--lion-stone-300); border-radius:8px; background:#fff; font:inherit; color:var(--lion-slate-500); }
+.lbx .inp::placeholder{ color:var(--lion-slate-200); }
+.lbx .inp:focus{ outline:none; border-color:var(--lion-slate-500); }
+.lbx textarea.inp{ display:block; height:88px; padding:8px 12px; resize:none; }
+
+/* 勾選框（設計稿 Checkbox）：20px 白底灰框（#BBB）＋紅勾，圓角 4（2→4），放 24 的格子；圖示到文字 4（5→4）、選項間 20 */
+.lbx .opts{ display:flex; flex-wrap:wrap; gap:8px 20px; }
+.lbx .chk{ position:relative; display:inline-flex; align-items:center; gap:4px; cursor:pointer; }
+.lbx .chk input{ position:absolute; width:1px; height:1px; margin:0; opacity:0; pointer-events:none; }
+.lbx .chk i{ flex:none; width:24px; height:24px; background:no-repeat center/20px 20px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect x='.5' y='.5' width='19' height='19' rx='3.5' fill='%23fff' stroke='%23BBB'/%3E%3C/svg%3E"); }
+.lbx .chk input:checked + i{ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect x='.5' y='.5' width='19' height='19' rx='3.5' fill='%23fff' stroke='%23BBB'/%3E%3Cpath d='M6 10l2.8 2.8L14 7.6' fill='none' stroke='%23F03742' stroke-width='1.8'/%3E%3C/svg%3E"); }
+.lbx .chk input:focus-visible + i{ outline:2px solid var(--lion-slate-500); outline-offset:-2px; border-radius:4px; }
+
+/* 表格（同旅客名單：外框圓角 4、表頭 36、列 40、左右內距 12） */
+.lbx .tbw{ overflow-x:auto; }
+.lbx .tb{ width:100%; border-collapse:separate; border-spacing:0; border:1px solid var(--lion-stone-300); border-radius:4px; overflow:hidden; }
+.lbx .tb th, .lbx .tb td{ height:40px; padding:0 12px; border:0; border-right:1px solid var(--lion-stone-300); border-bottom:1px solid var(--lion-stone-300); text-align:left; vertical-align:middle; }
+.lbx .tb th{ height:36px; background:var(--lion-nature-500); font-weight:700; white-space:nowrap; }
+.lbx .tb tr > :last-child{ border-right:0; }
+.lbx .tb tr:last-child > *{ border-bottom:0; }
+
+/* 旺來金 */
+.lbx .lbx-box{ padding:12px 16px; border:1px solid var(--lion-stone-300); border-radius:8px; }
+.lbx .lbx-box dl{ display:grid; grid-template-columns:112px 1fr; gap:4px 16px; margin:0; }
+.lbx .lbx-box dt{ color:var(--lion-slate-400); text-align:right; }
+.lbx .lbx-box dd{ margin:0; }
+.lbx .row-in{ display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:16px; }
+.lbx .row-in .inp{ width:120px; }
+.lbx .red{ color:var(--lion-red-500); }
+.lbx .dim{ color:var(--lion-slate-200); }
+
+/* 價格說明 */
+.lbx h4{ margin:0 0 8px; font-size:16px; line-height:24px; font-weight:700; }
+.lbx p{ margin:0 0 12px; }
+.lbx .pr{ display:grid; grid-template-columns:112px repeat(5,1fr); gap:4px 16px; margin-top:12px; padding:24px 20px; border:1px solid var(--lion-stone-300); border-radius:8px; }
+.lbx .pr .lbx-k{ grid-row:span 4; align-self:center; font-size:16px; line-height:24px; font-weight:700; color:var(--lion-red-500); }
+.lbx .pr .col{ display:grid; grid-template-columns:1fr auto; gap:4px 8px; }
+.lbx .pr .dim{ color:var(--lion-stone-400); }
+
+/* 區塊標題（設計稿）：色塊 6×22 圓角 4、到標題 12（10→12）、標題到內容 16（15→16）、區塊間 32（30→32），內容縮排 12 */
+.lbx .ord-head{ display:grid; grid-template-columns:1fr 280px; gap:12px; margin-bottom:16px; padding:12px 16px; border-radius:8px; background:var(--lion-nature-400); }
+.lbx .lbx-sec{ display:flex; align-items:center; gap:12px; margin:32px 0 16px; font-size:16px; line-height:24px; font-weight:700; }
+.lbx .lbx-sec + *{ margin-left:12px; }
+.lbx .lbx-sec .bar{ flex:none; width:6px; height:22px; border-radius:4px; background:var(--lion-red-500); }
+/* 訂單明細 */
+.lbx .flight{ display:grid; grid-template-columns:40px 1fr; gap:4px 12px; }
+
+/* M 版：寬度 = 畫面 − 32；按鈕撐滿 */
+@media (max-width:979px){
+  .lbx .mdl{ width:calc(100% - 32px); }
+  .lbx .tb th, .lbx .tb td{ height:40px; padding:8px; }   /* 一行文字的列高 40，多行依內容 */   /* M 版表格：上下左右內距 8，列高依內容 */
+  .lbx .lbx-sec + *{ margin-left:0; }
+  .lbx .mdl-f .lbx-btn{ flex:1; }
+  .lbx .ord-head{ grid-template-columns:1fr; }
+  .lbx .pr{ grid-template-columns:1fr 1fr; padding:16px; }
+  .lbx .pr .lbx-k{ grid-column:1 / -1; grid-row:auto; }
+}

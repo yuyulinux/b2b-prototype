@@ -1,0 +1,221 @@
+/* ============================================================
+   現行 B2B 訂單管理頁的外框樣式
+   數值取自 ub2b-member.liontravel.com/order/grouporderlist（2026-10-30）：
+   字型 Noto Sans TC 14/21、內文 #222、連結 #3ea5d9、表頭 #404644、
+   搜尋框上緣紅線 5px、付款按鈕 66x33 紅框圓角 4。
+   契約書光箱沿用 styles.css。
+   ============================================================ */
+.cur{ font-family:"Noto Sans TC","微軟正黑體","Microsoft JhengHei",sans-serif; font-size:14px; line-height:21px; color:#444; }
+.cur a{ text-decoration:none; }
+.cur-wrap{ width:1200px; max-width:calc(100% - 32px); margin:0 auto; }
+
+/* 防詐騙提醒列 */
+.cur-warn{ background:#f1f1f1; font-size:13px; color:#444; }
+.cur-warn .cur-wrap{ display:flex; align-items:center; gap:10px; min-height:40px; width:auto; max-width:none; padding:0 20px; }
+.cur-warn .tag{ flex:0 0 auto; background:#f03742; color:#fff; font-weight:700; border-radius:20px; padding:1px 14px; }
+.cur-warn b{ color:#222; text-decoration:underline; margin-left:6px; }
+.cur-warn .close{ margin-left:auto; border:1px solid #ccc; background:#fff; border-radius:3px; padding:0 6px; font-size:12px; }
+
+/* 頁首 */
+.cur-head{ background:#fff; border-bottom:1px solid #ddd; }
+.cur-head .cur-wrap{ position:relative; height:80px; display:flex; align-items:center; }
+.cur-logo{ display:block; width:210px; height:60px; }
+.cur-logo img{ display:block; width:210px; height:60px; }
+.cur-pill{ position:absolute; right:0; top:0; display:flex; align-items:center; height:30px; padding:0 19px;
+  background:#f03742; border-radius:0 0 73px 73px; }
+.cur-pill a{ color:#fff; line-height:22px; padding:4px 6px; white-space:nowrap; }
+.cur-nav{ position:absolute; right:0; bottom:0; display:flex; gap:0; }
+.cur-nav a{ font-size:16px; line-height:40px; font-weight:700; color:#333; padding:0 0 0 22px; white-space:nowrap; }
+.caret::after{ content:""; display:inline-block; width:6px; height:6px; margin:0 0 3px 6px;
+  border-right:1.5px solid currentColor; border-bottom:1.5px solid currentColor; transform:rotate(45deg); }
+.cur-pill .caret::after{ width:5px; height:5px; }
+
+.cur-crumb{ padding:12px 0 0; font-size:13px; color:#666; }
+.cur-crumb a{ color:#666; }
+
+/* 搜尋面板 */
+.cur-panel{ margin-top:13px; padding:20px; background:#fff; border-top:5px solid #f03742; border-radius:5px;
+  box-shadow:0 0 4px rgba(0,0,0,.5); }
+.cur-tabs{ display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+.cur-tab{ width:140px; height:32px; border:1px solid #ddd; border-radius:5px; background:#fff; color:#222;
+  font:inherit; line-height:30px; cursor:pointer; }
+.cur-tab.is-on{ background:#f03742; border-color:#f03742; color:#fff; }
+.cur-must{ color:#f03742; font-size:13px; }
+.cur-row{ display:flex; gap:10px; align-items:center; }
+.cur-row + .cur-row{ margin-top:12px; }
+.cur-box{ position:relative; height:52px; border:1px solid #ddd; border-radius:3px; background:#fff; padding:5px 12px 0; }
+.cur-box .lbl{ display:block; font-size:13px; line-height:18px; color:#444; }
+.cur-box .lbl i{ font-style:normal; color:#f03742; margin-left:3px; }
+.cur-box .val{ display:flex; align-items:center; font-size:16px; line-height:24px; color:#222; }
+.cur-box .ph{ color:#999; }
+.cur-box.has-ic{ padding-left:42px; }
+.cur-box.has-ic svg{ position:absolute; left:13px; top:16px; }
+.cur-box .val.cur-range{ display:grid; grid-template-columns:1fr 20px 1fr; align-items:center; }
+.cur-range .tilde{ color:#999; text-align:center; font-size:14px; }
+.cur-box.date{ flex:1 1 0; }
+.cur-box.ord{ flex:1 1 0; }
+.cur-box.ord .val{ gap:0; }
+.cur-box.ord .yr{ flex:0 0 110px; }
+.cur-go{ flex:0 0 70px; height:50px; border:0; border-radius:3px; background:#f03742; color:#fff; cursor:pointer;
+  display:flex; align-items:center; justify-content:center; }
+.cur-box.sel{ flex:0 0 230px; }
+.cur-box.sel::after{ content:""; position:absolute; right:14px; top:23px; border:5px solid transparent; border-top:6px solid #444; border-bottom:0; }
+.cur-checks{ display:flex; gap:16px; margin-left:6px; }
+.cur-check{ display:inline-flex; align-items:center; gap:6px; color:#222; cursor:pointer; }
+.cur-check span{ width:20px; height:20px; border:1px solid #bbb; border-radius:2px; background:#fff; }
+.cur-legend{ margin-top:10px; font-size:13px; color:#222; }
+.cur-legend::after{ content:""; display:inline-block; width:7px; height:7px; margin:0 0 -1px 8px;
+  border-left:1.5px solid #444; border-top:1.5px solid #444; transform:rotate(45deg); }
+
+/* 結果表 */
+.cur-count{ margin:30px 0 10px; font-size:16px; line-height:24px; color:#444; }
+.cur-tb{ color:#444; }
+.cur-tr{ display:flex; text-align:center; min-height:104px; border-bottom:1px solid #ddd; color:#222; }
+.cur-tr.head{ min-height:40px; background:#404644; color:#fff; border-radius:3px; }
+.cur-tr > div{ display:flex; flex-direction:column; align-items:center; justify-content:center; padding:8px 4px; min-width:0; }
+.cur-tr.head > div{ padding:0 4px; }
+.cur-tr .t{ display:none; }
+.w90{ flex:1 1 90px; } .w85{ flex:1 1 85px; } .w65{ flex:1 1 65px; } .w105{ flex:1 1 105px; } .w140{ flex:1 1 140px; }
+.w50{ flex:1 1 50px; } .w70{ flex:1 1 70px; } .w80{ flex:1 1 80px; } .w92{ flex:1 1 92px; }
+/* 多了「需求相關」欄後：每欄寬度不看內容（各列才會對齊）；寬螢幕由產品名稱吸收剩餘寬度，窄時各欄等比例縮 */
+@media (min-width:980px){
+  .cur-tr > div{ box-sizing:border-box; min-width:0; }
+  .cur-tr > div:nth-child(6){ flex:1 1 120px; }
+  .cur-tr > div:nth-child(1){ flex:0 1 68px; }
+  .cur-tr > div:nth-child(2){ flex:0 1 86px; }
+  .cur-tr > div:nth-child(3){ flex:0 1 74px; }
+  .cur-tr > div:nth-child(4){ flex:0 1 68px; }
+  .cur-tr > div:nth-child(5){ flex:0 1 86px; }
+  .cur-tr > div:nth-child(7){ flex:0 1 40px; }
+  .cur-tr > div:nth-child(8){ flex:0 1 40px; }
+  .cur-tr > div:nth-child(9){ flex:0 1 82px; }
+  .cur-tr > div:nth-child(10){ flex:0 1 68px; }
+  .cur-tr > div:nth-child(11){ flex:0 1 90px; }
+  .cur-tr > div:nth-child(12){ flex:0 1 82px; }
+  .cur-tr > div:nth-child(13){ flex:0 1 84px; }
+  .cur-tr > div:nth-child(14){ flex:0 1 78px; }
+  .cur-tr > div:nth-child(15){ flex:0 1 68px; }
+}
+.cur-tb a.lk{ color:#3ea5d9; }
+.dash{ border-bottom:1px dashed #444; line-height:21px; cursor:pointer; }
+a.dash{ color:#222; }
+.dash.blue{ color:#3ea5d9; }
+.cur-docs{ display:flex; flex-direction:column; align-items:center; gap:2px; }
+.cur-docs .contract{ display:inline-flex; align-items:center; gap:4px; white-space:nowrap; }
+.cur-sum{ color:#f03742; }
+.cur-price{ font-size:12px; line-height:18px; color:#3ea5d9; }
+.cur-wl{ font-size:12px; line-height:18px; color:#f08c00; cursor:pointer; }
+/* KK 單不適用：灰字、不可點（同現行） */
+.cur-wl.off{ color:#999; cursor:default; }
+.cur-pay{ display:block; width:66px; height:33px; margin-top:6px; border:1px solid #f03742; border-radius:4px;
+  background:#fff; color:#f03742; font:inherit; line-height:31px; cursor:pointer; }
+.cur-pays{ display:flex; flex-direction:column; align-items:center; }
+.cur-pay:hover{ background:#fff5f5; }
+.cur-cancel{ color:#3ea5d9; border-bottom:1px dashed #3ea5d9; }
+
+/* 分頁 */
+.cur-pager{ display:flex; justify-content:center; align-items:center; gap:5px; padding:32px 0 96px; }
+.cur-pager a{ width:40px; height:35px; border-radius:3px; font-size:16px; line-height:35px; text-align:center; color:#222; }
+.cur-pager a.on{ background:#f03742; color:#fff; }
+.cur-pager a.arw{ color:#999; font-size:20px; }
+.cur-pager a.arw.next{ color:#222; }
+
+/* 頁尾 */
+.cur-flinks{ background:#eef0f3; }
+.cur-flinks .cur-wrap{ display:flex; justify-content:center; gap:60px; height:60px; align-items:center; }
+.cur-flinks a{ color:#222; font-weight:700; }
+.cur-fmain{ background:#f7f7f7; padding:32px 0; }
+.cur-fmain .cur-wrap{ display:flex; width:1250px; }
+.cur-faddr{ flex:0 0 290px; padding-right:30px; border-right:1px solid #ddd; color:#222; line-height:23.5px; }
+.cur-faddr img{ width:210px; height:60px; margin:0 0 14px; }
+.cur-ftel{ flex:1; padding-left:30px; display:grid; grid-template-columns:235px 1fr; gap:14px 0; align-content:start; color:#222; }
+.cur-ftel dt{ color:#888; font-weight:700; }
+.cur-ftel dd{ margin:0; display:flex; flex-wrap:wrap; }
+.cur-ftel dd span{ padding-right:6px; margin-right:6px; border-right:1px solid #222; white-space:nowrap; }
+.cur-ftel dd span:last-child{ border-right:0; }
+.cur-fcopy{ background:#f7f7f7; border-top:1px solid #ddd; }
+.cur-fcopy .cur-wrap{ width:1250px; display:flex; align-items:center; height:60px; color:#222; }
+
+/* 980 以下：照現行 B2B 會員頁手機版（375 寬實測）
+   紅色頁首 45 高、logo 反白置中；防詐騙提醒改成底部浮層；
+   每筆訂單一張卡（圓角 5、陰影 0 0 4 30%），欄名 70 寬靠右粗體，
+   付款按鈕兩顆並排在卡片底部，取消訂單在卡片右上角。 */
+.cur-mhead{ display:none; }
+.cur-go.m{ display:none; }
+@media (max-width:979px){
+  .cur-head{ display:none; }
+  .cur-mhead{ display:flex; align-items:center; height:45px; padding:0 14px; background:#f03742; }
+  .cur-mhead .ic{ display:flex; width:24px; height:24px; margin-right:18px; }
+  .cur-mhead .ic:last-child{ margin:0 0 0 auto; }
+  .cur-mhead .logo{ position:absolute; left:50%; transform:translateX(-50%); height:40px; }
+  .cur-mhead .logo img{ height:40px; width:auto; filter:brightness(0) invert(1); }
+
+  .cur-warn{ position:fixed; z-index:50; left:10px; right:10px; bottom:16px; border:1px solid #666; border-radius:6px;
+    background:rgba(241,241,241,.96); }
+  .cur-warn .cur-wrap{ display:block; padding:12px 40px 12px 10px; }
+  .cur-warn .tag{ display:inline-block; margin-bottom:6px; }
+  .cur-warn .msg{ display:block; font-size:14px; line-height:21px; }
+  .cur-warn .close{ position:absolute; right:10px; top:8px; border:0; background:none; font-size:0; width:24px; height:24px; }
+  .cur-warn .close::before{ content:"✕"; font-size:20px; color:#222; }
+  .cur-warn.is-closed{ display:none; }
+
+  .cur-wrap{ max-width:calc(100% - 20px); }
+  .cur-crumb{ font-size:14px; padding-top:20px; }
+  .cur-panel{ padding:15px 10px; }
+  .cur-tabs{ flex-wrap:wrap; gap:10px; }
+  .cur-tab{ flex:1 1 0; width:auto; height:32px; }
+  .cur-must{ flex:1 1 100%; }
+  .cur-row{ flex-wrap:wrap; }
+  .cur-box.date,.cur-box.ord,.cur-box.sel{ flex:1 1 100%; }
+  .cur-checks{ margin:0; }
+  .cur-row .cur-go{ display:none; }
+  .cur-go.m{ display:flex; margin:16px auto 0; width:70px; height:32px; }
+  .cur-go.m svg{ width:18px; height:18px; }
+
+  .cur-count{ margin:20px 0 10px; }
+  .cur-tr.head{ display:none; }
+  .cur-tr{ position:relative; display:block; min-height:0; margin:0 0 15px; padding:15px 7px 15px 2px; border:0; border-radius:5px;
+    box-shadow:0 0 4px rgba(0,0,0,.3); text-align:left; }
+  .cur-tr > div{ display:grid; grid-template-columns:70px 1fr; column-gap:5px; align-items:start; justify-items:start; padding:0; }
+  .cur-tr > div > *:not(.t){ grid-column:2; }
+  .cur-tr .t{ display:block; grid-column:1; grid-row:1 / span 3; text-align:right; justify-self:stretch; font-weight:700; color:#222; }
+  .cur-tr > div:has(> .t:only-child){ display:none; }   /* 沒有值的欄位不顯示 */
+  .cur-tr > div.w65:nth-child(10){ grid-template-columns:70px auto 1fr; }
+  .cur-tr > div.w65:nth-child(10) > .dash{ grid-column:3; margin-left:4px; }
+  .cur-docs{ flex-direction:row; flex-wrap:wrap; gap:4px 10px; }
+  .cur-tr > div.w92 .cur-pays{ grid-column:1 / -1; display:flex; flex-direction:row; gap:15px; width:100%; box-sizing:border-box; padding:0 5px 0 13px; margin-top:12px; }
+  .cur-tr > div.w92 .cur-pay{ flex:1 1 0; width:auto; margin:0; }
+  .cur-tr > div:last-child{ position:absolute; right:12px; top:15px; display:block; }
+  .cur-tr > div:last-child .t{ display:none; }
+
+  .cur-pager{ padding:24px 0 140px; }
+  .cur-flinks .cur-wrap{ flex-wrap:wrap; gap:8px 24px; height:auto; padding:14px 0; }
+  .cur-fmain .cur-wrap,.cur-fcopy .cur-wrap{ flex-direction:column; width:auto; }
+  .cur-faddr{ border-right:0; padding:0 0 16px; }
+  .cur-ftel{ padding:0; grid-template-columns:1fr; }
+}
+
+/* 原型切換器：現行／手機優化 兩頁切換（正式開發移除） */
+.proto .sw.pg a{ display:block; padding:2px 10px; border-radius:10px; color:#ddd; font-size:12px; line-height:18px; }
+.proto .sw.pg a.is-on{ background:#fff; color:#222; font-weight:700; }
+
+/* 原型：依狀態顯示（body.by-status）
+   HL 未付訂金：不顯示自帶切結書、需求相關、旺來金
+   KK 有位已付：不顯示取消 */
+.by-status .st-HL > div:nth-child(9) .dash,
+.by-status .st-HL > div:nth-child(12) .cur-docs,
+.by-status .st-HL .cur-wl,
+.by-status .st-KK .cur-cancel{ display:none; }
+
+/* ── 捲動置頂（2026/11/09）──
+   PC：頁首（logo＋導覽）滑過防詐騙列後置頂；結果表表頭滑到頁首下緣時接著置頂
+   M ：紅色頁首置頂（M 版無表頭）
+   置頂後才出現陰影（JS 加 .is-stuck）；層級低於契約書光箱（100）與入名單光箱（2000） */
+.cur-head{ position:sticky; top:0; z-index:40; transition:box-shadow .2s; }
+.cur-head.is-stuck{ box-shadow:0 2px 8px rgba(0,0,0,.12); }
+.cur-tr.head{ position:sticky; top:81px; z-index:39; transition:border-radius .2s, box-shadow .2s; }   /* 81 = 頁首 80 ＋下框線 1 */
+.cur-tr.head.is-stuck{ border-radius:0; box-shadow:0 2px 6px rgba(0,0,0,.18); }
+@media (max-width:979px){
+  .cur-mhead{ position:sticky; top:0; z-index:40; transition:box-shadow .2s; }
+  .cur-mhead.is-stuck{ box-shadow:0 2px 8px rgba(0,0,0,.2); }
+}

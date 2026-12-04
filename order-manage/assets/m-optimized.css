@@ -1,0 +1,61 @@
+/* ============================================================
+   手機版優化提案（只影響 980 以下；電腦版維持現行樣式）
+   原則：先看到訂單、一張卡只留要做決定的資訊、
+   不可逆的動作收進選單、一張卡只有一個紅色強調（尚欠金額）。
+   ============================================================ */
+.mo-list,.mo-filter,.mo-warn{ display:none; }
+
+@media (max-width:979px){
+  /* 現行的表格、浮動提醒、完整搜尋框改由下面的元件取代 */
+  .opt .cur-tb,.opt .cur-warn{ display:none; }
+  .opt .cur-panel{ display:none; margin-top:10px; }
+  .opt .cur-panel.is-open{ display:block; }
+  .opt .cur-count{ margin:16px 0 8px; font-size:14px; color:#666; }
+
+  /* 防詐騙：頁首下一條細提示，關掉就不再出現 */
+  .mo-warn{ display:flex; align-items:center; gap:8px; padding:8px 12px; background:#fff3f3; color:#444; font-size:13px; line-height:18px; }
+  .mo-warn b{ color:#f03742; white-space:nowrap; }
+  .mo-warn a{ color:#3ea5d9; white-space:nowrap; }
+  .mo-warn button{ margin-left:auto; border:0; background:none; font-size:18px; line-height:1; color:#888; padding:0 2px; }
+  .mo-warn[hidden]{ display:none; }
+
+  /* 篩選摘要列：點了才展開完整搜尋框 */
+  .mo-filter{ display:flex; align-items:center; gap:10px; margin-top:12px; padding:10px 12px; background:#fff;
+    border-radius:5px; box-shadow:0 0 4px rgba(0,0,0,.3); }
+  .mo-filter .sum{ flex:1; min-width:0; font-size:14px; line-height:20px; color:#222; }
+  .mo-filter .sum small{ display:block; font-size:12px; color:#888; }
+  .mo-filter button{ flex:0 0 auto; height:32px; padding:0 12px; border:1px solid #f03742; border-radius:4px;
+    background:#fff; color:#f03742; font:inherit; }
+  .mo-filter button[aria-expanded="true"]{ background:#f03742; color:#fff; }
+
+  /* 訂單卡 */
+  .mo-list{ display:flex; flex-direction:column; gap:12px; }
+  .mo-card{ position:relative; background:#fff; border-radius:5px; box-shadow:0 0 4px rgba(0,0,0,.3); padding:12px 14px; color:#222; }
+  .mo-top{ display:flex; align-items:center; gap:8px; font-size:13px; }
+  .mo-no{ color:#3ea5d9; }
+  .mo-st{ margin-left:auto; padding:0 6px; border:1px solid #ccc; border-radius:3px; font-size:12px; line-height:18px; color:#666; }
+  .mo-prod{ display:block; margin-top:4px; font-size:16px; line-height:23px; font-weight:700; color:#222; }
+  .mo-meta{ margin-top:2px; font-size:13px; color:#888; }
+  .mo-money{ display:flex; align-items:baseline; gap:10px; margin-top:10px; }
+  .mo-money .owe{ font-size:13px; color:#444; }
+  .mo-money .owe b{ font-size:18px; color:#222; margin-left:4px; }  /* 紅色只留給付款按鈕 */
+  .mo-money .paid{ font-size:14px; color:#1f8a5b; font-weight:700; }
+  .mo-money .tot{ margin-left:auto; font-size:12px; color:#888; }
+  .mo-wl{ display:block; font-size:12px; color:#f08c00; margin-top:2px; }
+
+  .mo-act{ display:flex; align-items:center; gap:12px; margin-top:12px; padding-top:12px; border-top:1px solid #eee; }
+  .mo-pay{ flex:0 0 auto; height:34px; padding:0 22px; border:0; border-radius:4px; background:#f03742; color:#fff; font:inherit; font-weight:700; }
+  .mo-act .contract{ display:inline-flex; align-items:center; gap:4px; white-space:nowrap; }
+  .mo-act .contract a{ color:#222; border-bottom:1px dashed #444; }
+  .mo-more-btn{ margin-left:auto; width:34px; height:34px; border:1px solid #ddd; border-radius:4px; background:#fff; font-size:18px; line-height:1; color:#444; }
+
+  /* ⋯ 與付款的選單 */
+  .mo-menu{ position:absolute; right:14px; bottom:54px; z-index:5; min-width:170px; padding:6px 0; background:#fff;
+    border-radius:6px; box-shadow:0 2px 12px rgba(0,0,0,.25); }
+  .mo-menu.pay{ left:14px; right:auto; }
+  .mo-menu[hidden]{ display:none; }
+  .mo-menu a,.mo-menu .row{ display:block; padding:9px 14px; font-size:14px; line-height:20px; color:#222; }
+  .mo-menu .row{ color:#888; font-size:13px; padding-top:4px; padding-bottom:4px; }
+  .mo-menu hr{ border:0; border-top:1px solid #eee; margin:6px 0; }
+  .mo-menu a.danger{ color:#f03742; }
+}

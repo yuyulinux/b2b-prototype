@@ -1,0 +1,583 @@
+/* 色系：Lion Design System (B2C) tokens.css — Layer 1 品牌色階（2026/11/05 套用） */
+.rst{
+  --lion-red-400:#F35963; --lion-red-500:#F03742; --lion-red-600:#BB0400; --lion-red-100:#FDEBEC; --lion-red-10:rgba(240,55,66,.10);
+  --lion-black-500:#404644; --lion-black-70:rgba(64,70,68,.70); --lion-black-90:rgba(64,70,68,.90);
+  --lion-blue-500:#3EA5D9; --lion-blue-600:#268CC0; --lion-blue-100:#E5F2F9;
+  --lion-orange-500:#FF7238; --lion-orange-600:#FF5B1A; --lion-orange-100:#FFEEE4;
+  --lion-green-500:#21BD57; --lion-green-600:#1B7C4A; --lion-green-100:#E9F8EE;
+  --lion-slate-500:#222222; --lion-slate-400:#444444; --lion-slate-300:#666666; --lion-slate-200:#999999;
+  --lion-stone-400:#BBBBBB; --lion-stone-300:#DDDDDD;
+  --lion-nature-500:#F1F1F1; --lion-nature-400:#F5F5F5; --lion-nature-300:#F7F7F7;
+}
+/* 入名單光箱（需求相關 → 入名單需求）
+   數值沿用 lightbox-current.css：紅 var(--lion-red-500)、框線 var(--lion-stone-300)、輸入框高 40、圓角 3 */
+.rst{ font-family:"Noto Sans TC",sans-serif; color:var(--lion-slate-500); font-size:14px; line-height:1.6; text-align:left; }
+.rst *{ box-sizing:border-box; }
+.rst-mask{ position:fixed; inset:0; background:var(--lion-black-70); display:none; z-index:2000; overflow:auto; }
+.rst-mask.is-on{ display:block; }
+.rst-mdl{ position:relative; margin:32px auto; width:1000px; max-width:calc(100% - 32px); background:#fff; border-radius:8px; }
+.rst-h{ display:flex; align-items:center; gap:16px; padding:16px 52px 12px 20px; }
+.rst-h .t{ font-size:16px; font-weight:600; }
+.rst-h .s{ color:var(--lion-slate-400); }
+.rst-x{ position:absolute; top:12px; right:16px; border:0; background:none; font-size:26px; font-weight:700; line-height:1; cursor:pointer; color:var(--lion-slate-500); }
+.rst-b{ padding:0 20px 8px; }
+.rst-f{ display:flex; justify-content:flex-end; gap:12px; padding:16px 20px 20px; border-top:1px solid var(--lion-stone-300); }
+
+.rst .tb{ width:100%; border-collapse:collapse; }
+.rst .tb th,.rst .tb td{ border:1px solid var(--lion-stone-300); padding:8px 8px; font-size:14px; text-align:left; }
+.rst .tb th{ background:var(--lion-nature-500); font-weight:600; white-space:nowrap; }
+
+.rst-banner{ margin-top:12px; padding:12px 16px; border-radius:8px; background:var(--lion-orange-100); color:var(--lion-orange-600); }
+.rst-banner b{ font-weight:700; }
+
+/* 單人報名：配房選項 */
+.rst-room{ margin-top:12px; border:1px solid var(--lion-stone-300); border-radius:8px; padding:12px 16px; }
+.rst-room .q{ font-weight:600; }
+.rst-room .q i, .rst-lbl i{ color:var(--lion-red-500); font-style:normal; margin-left:4px; }
+.rst-room .opts{ display:flex; flex-wrap:wrap; gap:8px 28px; margin-top:8px; }
+.rst-room.is-err{ border-color:var(--lion-red-500); }
+.rst-radio{ display:inline-flex; align-items:center; gap:8px; cursor:pointer; }
+.rst-radio input{ accent-color:var(--lion-red-500); width:16px; height:16px; margin:0; }
+
+/* 工具列 */
+.rst-bar{ display:flex; align-items:center; justify-content:space-between; gap:12px; margin:20px 0 12px; }
+.rst-bar .ttl{ border-left:4px solid var(--lion-red-500); padding-left:12px; font-size:16px; font-weight:700; }
+.rst-bar .cnt{ color:var(--lion-slate-300); font-weight:400; font-size:14px; margin-left:8px; }
+/* 原型切換器：深灰，與產品 UI 區隔（同 .proto），正式開發移除 */
+
+/* 欄位 */
+.rst-lbl{ display:block; margin-bottom:8px; color:var(--lion-slate-500); }
+.rst-lbl .eg{ color:var(--lion-blue-500); margin-left:8px; font-size:13px; }
+.rst-inp{ width:100%; height:40px; border:1px solid var(--lion-stone-400); border-radius:8px; padding:0 8px; font:inherit; color:var(--lion-slate-500); background:#fff; }
+.rst-inp::placeholder{ color:var(--lion-slate-200); }
+.rst-inp:focus{ outline:none; border-color:var(--lion-slate-500); box-shadow:none; }
+.rst-inp:disabled{ background:var(--lion-nature-500); color:var(--lion-slate-300); }
+select.rst-inp{ appearance:none; padding-right:28px; background:#fff url("figma/ds/arrow-down-filled-444.svg") no-repeat right 8px center/16px 16px; }
+select.rst-inp:disabled{ background-color:var(--lion-nature-500); }
+select.rst-inp.ph{ color:var(--lion-slate-200); }
+.rst-inp.date{ padding-right:32px; background:#fff url("figma/ds/calendar-999.svg") no-repeat right 8px center/16px 16px; }
+.rst-inp.date:disabled{ background-color:var(--lion-nature-500); }
+textarea.rst-inp{ height:64px; padding:8px 8px; resize:vertical; }
+.rst-inp.is-err{ border-color:var(--lion-red-500); background-color:var(--lion-red-100); }
+
+/* ── 卡片 ── */
+.rst-card{ border:1px solid var(--lion-stone-300); border-radius:8px; margin-bottom:16px; }
+.rst-card-h{ display:flex; align-items:center; gap:12px; padding:12px 16px; border-bottom:1px solid var(--lion-stone-300); }
+.rst-card-h .n{ font-size:16px; font-weight:600; }
+.rst-tag{ background:var(--lion-nature-500); color:var(--lion-red-500); border-radius:8px; padding:4px 8px; font-size:13px; }
+.rst-state{ font-size:13px; color:var(--lion-slate-200); }
+.rst-state.ok{ color:var(--lion-green-600); }
+.rst-card-h .sp{ flex:1; }
+.rst-link{ border:0; background:none; color:var(--lion-blue-500); font:inherit; cursor:pointer; padding:0; }
+.rst-link.del{ color:var(--lion-slate-200); }
+.rst-link:disabled{ color:var(--lion-stone-400); cursor:default; }
+.rst-pp{ display:inline-flex; align-items:center; gap:4px; height:34px; padding:0 12px; border:1px solid var(--lion-blue-500); border-radius:8px; background:#fff; color:var(--lion-blue-500); font:inherit; cursor:pointer; white-space:nowrap; }
+.rst-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:16px 12px; padding:16px 16px 16px; }
+.rst-grid .c2{ grid-column:span 2; }
+.rst-grid .c4{ grid-column:1 / -1; }
+.rst-grid .pp{ grid-column:3 / -1; display:flex; justify-content:flex-end; align-items:flex-start; }
+.rst-pair{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+
+/* 需求（卡片內 / 列表展開列共用） */
+.rst-req{ border-top:1px dashed var(--lion-stone-300); padding:12px 16px 16px; background:var(--lion-nature-300); }
+.rst-req-h{ display:flex; align-items:center; gap:12px; }
+.rst-req-h .t{ font-weight:600; }
+.rst-req-h .hint{ color:var(--lion-slate-200); font-size:13px; }
+.rst-req-h .sp{ flex:1; }
+.rst-add-req{ height:32px; padding:0 12px; border:1px solid var(--lion-red-500); border-radius:8px; background:#fff; color:var(--lion-red-500); font:inherit; cursor:pointer; }
+.rst-add-req:disabled{ border-color:var(--lion-stone-300); color:var(--lion-stone-400); cursor:not-allowed; }
+.rst-req-row{ display:grid; grid-template-columns:150px 160px 1fr 40px; gap:12px; align-items:start; margin-top:12px; }
+.rst-req-row .cnt{ display:block; text-align:right; color:var(--lion-slate-200); font-size:12px; }
+.rst-req-row .del{ height:40px; }
+.rst-req-empty{ color:var(--lion-slate-200); font-size:13px; margin-top:8px; }
+
+/* ── 列表 ── */
+
+.rst-add-pax{ display:block; width:100%; height:44px; margin-top:4px; border:1px dashed var(--lion-red-500); border-radius:8px; background:#fff; color:var(--lion-red-500); font:inherit; cursor:pointer; }
+.rst-add-pax:disabled{ border-color:var(--lion-stone-300); color:var(--lion-slate-200); cursor:not-allowed; background:var(--lion-nature-300); }
+.rst-note{ margin-top:12px; padding:8px 12px; background:var(--lion-blue-100); color:var(--lion-blue-500); border-radius:8px; font-size:13px; }
+
+.rst-btn{ min-width:112px; height:40px; padding:0 16px; border:0; border-radius:8px; font:inherit; font-size:14px; line-height:22px; cursor:pointer; }   /* 按鈕 L：字 14/22（同 Figma Button Size=L） */
+.rst-btn.red{ background:var(--lion-red-500); color:#fff; }
+.rst-btn.red:hover:not(:disabled){ background:var(--lion-red-400); }
+.rst-btn.red:active:not(:disabled){ background:var(--lion-red-600); }
+.rst-btn.gray{ background:#fff; border:1px solid var(--lion-stone-400); color:var(--lion-slate-400); }
+
+.rst-toast{ position:fixed; left:50%; top:24px; transform:translateX(-50%); background:var(--lion-black-90); color:#fff; padding:12px 20px; border-radius:8px; z-index:3000; opacity:0; pointer-events:none; transition:opacity .2s; max-width:90vw; }
+.rst-toast.is-on{ opacity:1; }
+
+@media (max-width:980px){
+  .rst-grid{ grid-template-columns:1fr 1fr; }
+  .rst-grid .c2, .rst-grid .pp{ grid-column:1 / -1; }
+  .rst-grid .pp{ display:none; }
+  .rst-req-row{ grid-template-columns:1fr 1fr; }
+  .rst-req-row .txt{ grid-column:1 / -1; }
+  .rst-req-row .del{ grid-column:2; justify-self:end; height:auto; }
+  .rst-bar{ flex-wrap:wrap; }
+  .rst-f .rst-btn{ flex:1; }
+}
+/* 列表展開的需求區：固定在可視範圍內，不跟著 1800px 的表格撐寬 */
+
+/* ── 收合／逐位儲存 ── */
+.rst-state.warn{ color:var(--lion-orange-600); }
+.rst-card-h{ cursor:pointer; user-select:none; }
+.rst-card-h:hover{ background:var(--lion-nature-300); }
+.rst-card:not(.is-exp) .rst-card-h{ border-bottom:0; }
+.rst-card-h .chev{ width:12px; color:var(--lion-slate-300); font-size:12px; }
+.rst-sum{ margin-left:8px; color:var(--lion-slate-400); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0; flex:0 1 auto; }
+.rst-sum b{ font-weight:600; color:var(--lion-slate-500); }
+.rst-sum .dot{ color:var(--lion-stone-400); }
+.rst-sum .none{ color:var(--lion-stone-400); }
+.rst-card-f{ display:flex; justify-content:flex-end; gap:12px; padding:12px 16px; border-top:1px solid var(--lion-stone-300); }
+.rst-tools{ display:flex; align-items:center; gap:16px; }
+.rst-btn.line{ background:#fff; border:1px solid var(--lion-stone-400); color:var(--lion-slate-400); }
+.rst-btn:disabled{ opacity:.45; cursor:not-allowed; }
+.rst-btn.sm{ min-width:auto; height:30px; padding:0 12px; font-size:13px; }
+.rst-f .info{ margin-right:auto; align-self:center; color:var(--lion-slate-300); }
+.rst-f.warn{ background:var(--lion-orange-100); }
+.rst-f.warn .info{ color:var(--lion-orange-600); }
+.rst-pp.in-h{ display:none; }
+@media (max-width:479px){ .rst-card-h [data-state]{ flex-basis:100%; order:8; margin-left:24px; } }
+@media (max-width:980px){
+  .rst-sum{ flex-basis:100%; order:9; margin-left:24px; }
+  .rst-card-h{ flex-wrap:wrap; }
+  .rst-pp.in-h{ display:inline-flex; flex-shrink:0; }
+  .rst-f{ flex-wrap:wrap; }
+  .rst-f .info{ flex-basis:100%; }
+}
+
+/* ── 下拉選單面板（Lion DS Select / Menu，數值改 4 倍數） ── */
+select.rst-inp{ cursor:pointer; }
+select.rst-inp:hover:not(:disabled){ border-color:var(--lion-slate-300); }
+select.rst-inp.is-open{ border-color:var(--lion-slate-500); background-image:url("figma/ds/arrow-up-filled-222.svg"); }
+select.rst-inp:disabled{ cursor:not-allowed; }
+.rst-dd{ position:fixed; z-index:2500; max-width:420px; max-height:280px; overflow-y:auto; padding:4px; background:#fff; border:1px solid var(--lion-stone-300); border-radius:8px;
+  font-size:14px; line-height:20px; color:var(--lion-slate-500); }
+.rst-dd[hidden]{ display:none; }
+.rst-dd-item{ display:flex; align-items:center; justify-content:space-between; gap:8px; padding:8px 12px; border-radius:8px; cursor:pointer; }
+.rst-dd-item.is-active{ background:var(--lion-nature-400); }
+.rst-dd-item.is-selected{ background:var(--lion-red-10); color:var(--lion-red-500); font-weight:600; }
+.rst-dd-item .ck{ font-size:12px; }
+.rst-dd-item.is-disabled{ color:var(--lion-slate-200); cursor:not-allowed; }
+.rst-dd-empty{ padding:8px 12px; color:var(--lion-slate-200); }
+
+/* 外框容器圓角 8px（配房選項、旅客卡片、列表外框、新增旅客、備註、提示條） */
+.rst-room, .rst-card, .rst-add-pax, .rst-note, .rst-banner{ border-radius:8px; }
+.rst-card{ overflow:hidden; }
+/* 下拉面板：外圈內距 4px、選項之間 4px */
+.rst-dd:not([hidden]){ display:flex; flex-direction:column; gap:4px; padding:4px; }
+
+/* ── 月曆（樣式同下拉面板：白底、圓角 8、無陰影、間距 4 倍數） ── */
+.rst-cal{ position:fixed; z-index:2400; width:280px; padding:12px; background:#fff; border:1px solid var(--lion-stone-300); border-radius:8px;
+  font-size:14px; color:var(--lion-slate-500); }
+.rst-cal[hidden]{ display:none; }
+.rst-cal-h{ display:flex; align-items:center; gap:4px; margin-bottom:8px; }
+.rst-cal-h .rst-inp{ height:32px; font-size:14px; padding:0 24px 0 8px; background-position:right 8px center; }
+.rst-cal-y{ flex:1.3; } .rst-cal-m{ flex:1; }
+.rst-cal-nav{ width:32px; height:32px; flex:none; border:0; border-radius:8px; background:none; font-size:20px; line-height:1; color:var(--lion-slate-400); cursor:pointer; }
+.rst-cal-nav:hover{ background:var(--lion-nature-400); }
+.rst-cal-g{ display:grid; grid-template-columns:repeat(7,32px); gap:4px; justify-content:space-between; }
+.rst-cal-g .wk{ height:24px; line-height:24px; text-align:center; font-size:12px; color:var(--lion-slate-200); }
+.rst-cal-g .day{ width:32px; height:32px; border:1px solid transparent; border-radius:8px; background:none; font:inherit; font-size:14px; color:var(--lion-slate-500); cursor:pointer; padding:0; }
+.rst-cal-g .day:hover:not(:disabled){ background:var(--lion-nature-400); }
+.rst-cal-g .day.out{ color:var(--lion-slate-200); }
+.rst-cal-g .day.today{ border-color:var(--lion-slate-500); }
+.rst-cal-g .day.sel{ background:var(--lion-red-500); border-color:var(--lion-red-500); color:#fff; font-weight:600; }
+.rst-cal-g .day:disabled{ color:var(--lion-stone-300); cursor:not-allowed; }
+.rst-cal-f{ display:flex; justify-content:space-between; margin-top:8px; padding-top:8px; border-top:1px solid var(--lion-stone-300); }
+input.rst-inp.date{ cursor:pointer; }
+input.rst-inp.date.is-open{ border-color:var(--lion-slate-500); }
+/* 儲存鈕旁說明：為何還不能儲存 */
+.rst-card-f{ align-items:center; }
+.rst-save-hint{ margin-right:auto; font-size:13px; color:var(--lion-orange-600); }
+.rst-save-hint:empty{ display:none; }
+
+/* 光箱 footer 釘選在畫面底部：捲動名單時「已儲存 x 位」與關閉鈕一直看得到 */
+.rst-f{ position:sticky; bottom:0; z-index:5; background:#fff; border-radius:0 0 8px 8px; box-shadow:0 -4px 12px rgba(0,0,0,.06); }
+.rst-f.warn{ background:var(--lion-orange-100); }
+
+/* ── 光箱高度與捲動 ──
+   1. 高度依瀏覽器可視範圍（--rst-vh，由 JS 以 visualViewport 量測；不支援時退回 100dvh／100vh）
+   2. 內容少：照內容高度　3. 內容多：最高 = 可視高度 − 上下各 12px（PC／M 相同）
+   4. 手機可視高度不含網址列與下方工具列　5. 視窗縮放、轉向、工具列收合即時重算
+   標題列與 footer 固定，只有中間內容區捲動 */
+.rst-mask.is-on{ display:flex; align-items:center; justify-content:center; padding:12px 0; overflow:hidden; height:100vh; height:100dvh; height:var(--rst-vh, 100dvh); }
+.rst-mdl{ display:flex; flex-direction:column; margin:0 auto; max-height:calc(100vh - 24px); max-height:calc(100dvh - 24px); max-height:calc(var(--rst-vh, 100dvh) - 24px); }
+.rst-h, .rst-f{ flex:none; }
+.rst-b{ flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; }
+.rst-f{ position:static; box-shadow:none; border-radius:0 0 8px 8px; }
+.rst-b.is-scrolled-top ~ .rst-f, .rst-b.has-more ~ .rst-f{ box-shadow:0 -4px 12px rgba(0,0,0,.06); }
+@media (max-width:980px){
+  .rst-mdl{ width:calc(100% - 32px); max-width:calc(100% - 32px); border-radius:8px; }
+  .rst-b{ padding:0 16px 8px; }
+  .rst-h{ padding:16px 52px 12px 16px; }
+  .rst-f{ padding:12px 16px 16px; }
+}
+/* footer：上下 12px、按鈕高 40px、不要上方分隔線 */
+.rst-f{ padding-top:12px; padding-bottom:12px; border-top:0; }
+.rst-f .rst-btn{ height:40px; }
+@media (max-width:980px){ .rst-f{ padding-top:12px; padding-bottom:12px; } }
+/* 光箱固定高 640（PC／M 相同，2026/11/09）；可視高度不足 664 時仍以 max-height 為上限，內容區捲動 */
+.rst-mdl{ height:640px; }
+
+/* ════════ 對齊 Figma「內文型光箱」node 221:3061（2026/11/05；設計稿 5/10/15/30 換算為 4 的倍數） ════════ */
+/* 標題列：高 40、標題左 16 上 8、Bold 16/24；關閉鈕 40×40＋Close Bold 25px */
+.rst-h{ height:40px; padding:8px 40px 8px 16px; align-items:flex-start; }
+.rst-h .t{ font-size:16px; line-height:24px; font-weight:700; color:var(--lion-slate-500); }
+.rst-x{ top:0; right:0; width:40px; height:40px; padding:0; display:flex; align-items:center; justify-content:center; }
+.rst-x img{ display:block; width:24px; height:24px; }
+/* 內容區內距 16 */
+.rst-b{ padding:16px; }
+@media (max-width:980px){ .rst-b{ padding:16px; } .rst-h{ padding:8px 40px 8px 16px; } }
+/* 區塊標題＋裝飾線：色塊 6×22 圓角 4、線到標題 12（10→12）、標題到內容 16（15→16）、區塊間 32（30→32） */
+.rst-bar{ margin:32px 0 16px; }
+.rst-b > .rst-bar:first-child{ margin-top:0; }
+.rst-bar .ttl{ display:flex; align-items:center; gap:12px; border-left:0; padding-left:0; }
+.rst-bar .ttl .bar{ flex:none; width:6px; height:22px; border-radius:4px; background:var(--lion-red-500); }
+.rst-bar .ttl .h{ font-size:16px; line-height:24px; font-weight:700; color:var(--lion-slate-500); }
+.rst-bar .ttl .note{ display:inline-flex; align-items:center; gap:4px; font-size:14px; line-height:22px; font-weight:400; color:var(--lion-slate-500); }
+.rst-bar .ttl .note .i{ width:16px; height:16px; flex:none; border-radius:50%; border:1px solid var(--lion-slate-200); color:var(--lion-slate-200); font-size:11px; line-height:14px; text-align:center; font-style:normal; }
+/* 內容縮排 12 */
+.rst-bar ~ .rst-card, .rst-bar ~ .rst-add-pax, .rst-bar ~ .rst-note{ margin-left:12px; width:calc(100% - 12px); }
+@media (max-width:980px){ .rst-bar ~ .rst-card, .rst-bar ~ .rst-add-pax, .rst-bar ~ .rst-note{ margin-left:0; width:100%; } }
+/* 欄位：標籤 14/22、* 間距 4（2→4）、標籤到輸入框 4（5→4）、欄位間距 12（10→12） */
+.rst-lbl{ margin-bottom:4px; font-size:14px; line-height:22px; }
+.rst-room .q i, .rst-lbl i{ margin-left:4px; }
+.rst-grid{ gap:12px 12px; }
+/* 輸入框：框線 #DDD、左右內距 12（10→12）、圓角 8 */
+.rst-inp{ border-color:var(--lion-stone-300); padding:0 12px; }
+select.rst-inp{ padding-right:32px; background-position:right 12px center; }
+.rst-inp.date{ padding-right:36px; background-position:right 12px center; }
+textarea.rst-inp{ padding:8px 12px; }
+/* 單選（配房）：Figma orderflow-radiobutton 20px 圖示、圖示到文字 4（5→4）、選項間 20 */
+.rst-room .opts{ gap:8px 20px; }
+.rst-radio{ position:relative; gap:4px; font-size:14px; line-height:22px; color:var(--lion-slate-500); }
+.rst-radio input{ position:absolute; opacity:0; width:1px; height:1px; margin:0; pointer-events:none; }
+.rst-radio .rd{ flex:none; width:24px; height:24px; background:url("figma/radio-default.svg") no-repeat center/20px 20px; }
+.rst-radio input:checked + .rd{ background-image:url("figma/radio-checked.svg"); }
+.rst-room.is-err .rst-radio input:not(:checked) + .rd{ background-image:url("figma/radio-error.svg"); }
+.rst-radio input:disabled + .rd{ background-image:url("figma/radio-disabled.svg"); }
+.rst-radio input:disabled:checked + .rd{ background-image:url("figma/radio-disabled-checked.svg"); }
+.rst-radio:has(input:disabled){ color:var(--lion-slate-200); cursor:not-allowed; }
+.rst-radio input:focus-visible + .rd{ outline:2px solid var(--lion-slate-500); outline-offset:-2px; border-radius:50%; }
+/* footer 按鈕字 16/24 */
+.rst-f .rst-btn{ font-size:14px; line-height:22px; }
+/* 捲軸：8px（設計稿 6→8）、#DDD、圓角 8、常駐 */
+@supports not selector(::-webkit-scrollbar){ .rst-b, .rst-dd{ scrollbar-width:thin; scrollbar-color:var(--lion-stone-300) transparent; } }
+.rst-b::-webkit-scrollbar, .rst-dd::-webkit-scrollbar{ width:8px; height:8px; }
+.rst-b::-webkit-scrollbar-track, .rst-dd::-webkit-scrollbar-track{ background:transparent; }
+.rst-b::-webkit-scrollbar-thumb, .rst-dd::-webkit-scrollbar-thumb{ background:var(--lion-stone-300); border-radius:8px; }
+.rst-b > :first-child{ margin-top:0; }
+/* 卡片底部「儲存此旅客」置中（有「還原」時兩顆一起置中） */
+.rst-card-f{ justify-content:center; }
+.rst-f .info{ font-size:14px; line-height:22px; color:var(--lion-slate-300); }
+.rst-f .info{ display:flex; flex-wrap:wrap; align-items:center; gap:4px 12px; }
+.rst-f .info b{ font-weight:700; color:var(--lion-slate-500); }
+.rst-f .info .hint{ color:var(--lion-slate-300); }
+
+/* ════════ 旅客名單＋特殊需求（2026/11/09，照參考稿欄位）════════
+   旅客名單 NO／姓名／稱呼／護照英文姓/名／分房 → 新增特殊需求 → 需求表 */
+.rst-ord{ display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; margin-bottom:16px; font-size:14px; line-height:22px; color:var(--lion-slate-500); }
+.rst-locktag{ padding:0 8px; border:1px solid var(--lion-red-500); border-radius:4px; background:var(--lion-red-100); color:var(--lion-red-500); font-size:14px; line-height:24px; font-weight:700; }
+.rst-lockmsg{ color:var(--lion-red-500); font-weight:700; font-size:14px; }
+.rst-t{ width:100%; border-collapse:collapse; font-size:14px; line-height:22px; color:var(--lion-slate-500); }
+.rst-t th{ height:36px; padding:0 12px; box-sizing:border-box; background:var(--lion-nature-300); border-top:1px solid var(--lion-stone-300); border-bottom:1px solid var(--lion-stone-300); font-weight:700; text-align:center; white-space:nowrap; }
+.rst-t td{ height:40px; padding:0 12px; box-sizing:border-box; border-bottom:1px solid var(--lion-stone-300); text-align:center; vertical-align:middle; }
+.rst-t th.no{ width:56px; }   /* 只限 NO 欄，避免套到「完成-不ok」標籤的 .no */
+/* 旅客名單：全格線、直角、淺灰表頭、靠左（2026/11/10，照參考表格） */
+.rst-t.paxl th, .rst-t.paxl td{ border:1px solid var(--lion-stone-300); text-align:left !important; }
+.rst-t.paxl th{ background:var(--lion-nature-400); color:var(--lion-slate-500); }
+/* 特殊需求表：同樣全格線（含左右框線） */
+.rst-t.req th, .rst-t.req td{ border:1px solid var(--lion-stone-300); }
+/* 兩張表四角圓角 4px：改用 separate，外框畫在 table，格線只畫右、下 */
+.rst-t.paxl, .rst-t.req{ border-collapse:separate; border-spacing:0; border:1px solid var(--lion-stone-300); border-radius:4px; overflow:hidden; }
+.rst-t.paxl th, .rst-t.paxl td, .rst-t.req th, .rst-t.req td{ border:0; border-right:1px solid var(--lion-stone-300); border-bottom:1px solid var(--lion-stone-300); }
+.rst-t.paxl tr > :last-child, .rst-t.req tr > :last-child{ border-right:0; }
+.rst-t.paxl tr:last-child > *, .rst-t.req tr:last-child > *{ border-bottom:0; }
+.rst-t.paxl tr:first-child > :first-child, .rst-t.req tr:first-child > :first-child{ border-top-left-radius:3px; }
+.rst-t.paxl tr:first-child > :last-child, .rst-t.req tr:first-child > :last-child{ border-top-right-radius:3px; }
+.rst-t.paxl td.nm{ text-align:left; }
+.rst-t.paxl th:nth-child(2){ text-align:left; }
+.rst-t.paxl .rm{ width:72px; }
+.rst-t .nil{ color:var(--lion-stone-400); }
+/* 姓名連結：一般字重、不加底線（2026/11/10） */
+.rst-nm{ border:0; background:none; padding:0; font:inherit; font-weight:400; color:var(--lion-blue-500); cursor:pointer; }
+.rst-nm:hover{ color:var(--lion-blue-600); }
+.rst-t td.nm .rst-state{ margin-left:8px; }
+.rst-state.wait{ color:var(--lion-orange-600); }
+.rst-proto-btn{ height:30px; padding:0 12px; border:1px dashed var(--lion-slate-200); border-radius:15px; background:#333; color:#fff; font:inherit; font-size:12px; cursor:pointer; }
+.rst-rq-bar{ display:flex; justify-content:flex-end; align-items:center; gap:12px; margin:16px 0 24px; }
+.rst-rq-bar .hint{ color:var(--lion-slate-200); font-size:14px; }
+/* 新增特殊需求：紅色 outline 按鈕（2026/11/10） */
+.rst-btn.red-line{ background:#fff; border:1px solid var(--lion-red-500); color:var(--lion-red-500); font-weight:400; }
+.rst-btn.red-line:hover:not(:disabled){ background:var(--lion-red-10); }
+.rst-btn:disabled{ cursor:not-allowed; opacity:.5; }
+/* 04 新增特殊需求（一次 3 筆）／05 修改特殊需求 */
+.rst-rqf{ margin:0; }   /* 新增特殊需求改為光箱內下一個畫面，不再用灰底區塊 */
+.rst-rqf-t{ margin-bottom:12px; font-size:16px; line-height:24px; font-weight:700; }
+.rst-rqf-r{ display:grid; grid-template-columns:32px 160px 160px 1fr; gap:12px; align-items:start; padding:12px 0; border-top:1px solid var(--lion-stone-300); }
+.rst-rqf-r.th{ padding:0 0 8px; border-top:0; font-weight:700; font-size:14px; }
+.rst-rqf-r .no{ line-height:40px; text-align:center; }
+.rst-rqf-r.th .no{ line-height:22px; }
+.rst-rqf-r .tx{ display:flex; flex-direction:column; gap:8px; }
+.rst-rqf .cnt, .rst-edg .cnt{ display:block; text-align:right; color:var(--lion-slate-200); font-size:12px; }
+.rst-rqf-f{ display:flex; align-items:center; gap:12px; padding-top:12px; border-top:1px solid var(--lion-stone-300); }
+.rst-rqf-f .note{ color:var(--lion-slate-300); font-size:14px; }
+.rst-rqf-f .sp{ flex:1; }
+.rst-edg{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:12px; }
+.rst-edg .txt{ grid-column:1 / -1; }
+.rst-ro{ height:40px; line-height:40px; font-weight:700; }
+.rst-btn.del{ background:#fff; border:1px solid var(--lion-red-500); color:var(--lion-red-500); }
+.rst-rqlink{ border:0; background:none; padding:0; font:inherit; text-align:left; font-weight:400; color:var(--lion-blue-500); cursor:pointer; }
+.rst-rqlink:hover{ text-decoration:underline; }
+/* 03 填寫旅客資料：提醒文字 */
+.rst-notes{ margin:0 16px 16px; padding:12px 16px 12px 32px; border-radius:8px; background:var(--lion-nature-400); color:var(--lion-slate-400); font-size:14px; line-height:22px; }
+.rst-notes b{ color:var(--lion-slate-500); }
+.rst-notes em{ font-style:normal; font-weight:700; color:var(--lion-red-500); }
+.rst-t.req td.tx, .rst-t.req th.tx{ text-align:left; }
+.rst-t.req th:nth-child(4){ width:128px; }
+.rst-t.req th:nth-child(5){ width:120px; }
+.rst-t.req th:nth-child(1){ width:100px; }
+.rst-rst{ display:inline-block; box-sizing:border-box; height:20px; padding:0 8px; border-radius:4px; font-size:12px; line-height:20px; font-weight:400; white-space:nowrap; vertical-align:middle; }   /* 對應 Figma 元件 Tag（2026/11/10 調整） */
+.rst-rst.ing{ background:var(--lion-red-10); color:var(--lion-red-500); }
+.rst-rst.ok{ background:rgba(62,165,217,.10); color:var(--lion-blue-500); }
+/* 列高：表頭 36、一般列 40、有狀態標籤或兩行文字 44 */
+.rst-t tr:has(.rst-rst) td{ height:44px; }
+.rst-rst.no{ background:var(--lion-nature-500); color:var(--lion-slate-400); }
+@media (max-width:980px){
+  /* M 版表格：上下左右內距 8，列高依內容（不固定 36／40／44） */
+  .rst-t th, .rst-t td, .rst-t tr:has(.rst-rst) td{ height:auto; padding:8px; }
+  .rst-t.paxl th:nth-child(3), .rst-t.paxl td:nth-child(3){ display:none; }   /* M：隱藏稱呼欄，展開後可看 */
+  .rst-tw{ overflow-x:auto; }
+  .rst-t.req{ min-width:600px; }
+  .rst-rqf-r{ grid-template-columns:24px 1fr; }
+  .rst-rqf-r.th{ display:none; }
+  .rst-rqf-r > div{ grid-column:2; }
+  .rst-rqf-f, .rst-edg{ flex-wrap:wrap; grid-template-columns:1fr; }
+  .rst-rq-bar{ flex-wrap:wrap; }
+}
+
+/* 03 填寫旅客資料：光箱內的下一個畫面（2026/11/10） */
+.rst-pxh{ display:flex; align-items:center; gap:8px; margin-bottom:16px; padding-bottom:12px; border-bottom:1px solid var(--lion-stone-300); }
+.rst-pxh .t{ font-size:16px; line-height:24px; font-weight:700; }
+.rst-pxtag{ padding:0 8px; border-radius:4px; background:var(--lion-nature-500); color:var(--lion-slate-400); font-size:12px; line-height:22px; }
+.rst-pxf .rst-lock{ margin:0 0 16px; padding:8px 12px; border-radius:8px; background:var(--lion-nature-400); color:var(--lion-slate-300); }
+.rst-pxf .rst-grid{ padding:0 0 16px; }
+.rst-pxf .rst-notes{ margin:0 0 16px; }
+/* 03 的按鈕固定在光箱底部（置中；原型按鈕靠左） */
+.rst-f.pax{ position:relative; justify-content:center; }
+.rst-f.pax .rst-proto-btn{ position:absolute; left:16px; top:50%; transform:translateY(-50%); }
+/* 05 修改特殊需求：刪除鈕在底部固定區靠左 */
+.rst-f.pax .rst-btn.del{ position:absolute; left:16px; top:50%; transform:translateY(-50%); }
+.rst-f.warn .info{ margin-right:auto; color:var(--lion-orange-600); font-weight:700; }
+
+/* 手機版修正（2026/11/10）：刪除需求不再浮在左邊蓋住取消鈕；名字不斷行 */
+.rst-nm{ white-space:nowrap; }
+@media (max-width:980px){
+  .rst-f.pax{ flex-wrap:nowrap; }
+  .rst-f.pax .rst-btn{ flex:1; min-width:0; padding:0 8px; }
+  .rst-f.pax .rst-btn.del{ position:static; transform:none; }   /* 三顆按鈕同一排平分 */
+}
+
+/* ════════ 全部照設計稿（2026/11/10）：Figma 內文型光箱 221:3061＋元件 67:34，數值換成 4 的倍數 ════════ */
+/* 輸入框圓角：設計稿 5 → 4 */
+.rst-inp{ border-radius:8px; }   /* 2026/11/12 輸入框圓角 8（同按鈕，使用者指定） */
+/* 底部按鈕區上下：設計稿 15 → 16 */
+.rst-f, .rst-f.pax{ padding-top:16px; padding-bottom:16px; }
+@media (max-width:980px){ .rst-f, .rst-f.pax{ padding-top:16px; padding-bottom:16px; } }
+/* 按鈕 M（Figma Button Size=M）：高 32、左右 12、字 14/22 */
+.rst-btn.sm, .rst-pp, .rst-add-req{ height:32px; padding:0 12px; font-size:14px; line-height:22px; }
+.rst-btn.sm{ min-width:auto; }
+/* 字級只用設計稿的 12（small）／14（body）／16（h5）：原本 13 的小字改 12、說明框改 14 */
+.rst-lbl .eg, .rst-tag, .rst-state, .rst-req-h .hint, .rst-req-empty, .rst-save-hint{ font-size:12px; line-height:20px; }
+.rst-note{ font-size:14px; line-height:22px; }
+/* 稱呼標籤（大人／小孩）：同 Tag 元件高 20 */
+.rst-pxtag{ display:inline-block; height:20px; line-height:20px; }
+/* 需求列欄寬 150 → 152 */
+.rst-req-row{ grid-template-columns:152px 160px 1fr 40px; }
+/* M 版：國籍選項文字長，改整列；排版用的空格子不佔位 */
+@media (max-width:980px){
+  .rst-grid .nat{ grid-column:1 / -1; }
+  .rst-grid > div:empty{ display:none; }
+}
+/* 新增特殊需求的欄位標題列：30 → 32（字行高 24＋下 8） */
+.rst-rqf-r.th, .rst-rqf-r.th .no{ line-height:24px; }
+/* 按鈕字級統一 14/22（2026/11/10 使用者指定，取代前面的 16/24） */
+.rst-btn, .rst-f .rst-btn{ font-size:14px; line-height:22px; }
+/* 新增特殊需求的欄位標題列：#F1F1F1 底、高 36（同表格表頭） */
+.rst-rqf-r.th{ height:36px; padding:0; align-items:center; background:var(--lion-nature-500); }
+.rst-rqf-r.th, .rst-rqf-r.th .no{ line-height:22px; }
+
+/* 2026/11/11：表頭一律 #F1F1F1（Nature-500） */
+.rst-t th, .rst-t.paxl th{ background:var(--lion-nature-500); }
+/* 2026/11/11：單行提示框高 40（內距 8 ＋ 行高 22 原本只有 38，改為最小高 40、文字垂直置中） */
+.rst-note, .rst-pxf .rst-lock{ display:flex; align-items:center; min-height:40px; box-sizing:border-box; }
+/* M 版表格：一行文字的列高 40（內距 8，height 在表格內是最小高） */
+@media (max-width:980px){
+  .rst-t th, .rst-t td, .rst-t tr:has(.rst-rst) td{ height:40px; }
+}
+/* 鎖名單標籤：同 Figma Tag 元件樣式（無框、高 20、字 12 一般、紅 10% 底） */
+.rst-locktag{ display:inline-block; box-sizing:border-box; height:20px; padding:0 8px; border:0; border-radius:4px; background:var(--lion-red-10); color:var(--lion-red-500); font-size:12px; line-height:20px; font-weight:400; white-space:nowrap; }
+/* 鎖名單說明文字：同設計稿 14/22 一般字重（紅字） */
+.rst-lockmsg{ font-size:14px; line-height:22px; font-weight:400; }
+/* 修改特殊需求：旅客姓名移到訂單編號同一行，表單剩兩欄（需求項目／帶入常用快選） */
+.rst-ord.ed{ column-gap:24px; }
+.rst-edg{ grid-template-columns:repeat(2,1fr); }
+@media (max-width:980px){ .rst-edg{ grid-template-columns:1fr; } }
+/* 提示訊息（toast）：最小高 48、文字 14/22 垂直置中（同 Figma Toast 元件） */
+.rst-toast{ display:flex; align-items:center; box-sizing:border-box; min-height:48px; font-size:14px; line-height:22px; }
+
+/* ════════ 情境導覽列（原型專用，正式開發移除）：深灰，與產品 UI 區隔 ════════ */
+.rst-guide{ display:flex; align-items:center; gap:8px; max-width:calc(100% - 24px); height:40px; padding:0 8px 0 16px; border-radius:20px; background:rgba(34,34,34,.92); color:#fff; font-size:14px; line-height:22px; box-sizing:border-box; }
+.rst-guide[hidden]{ display:none; }
+.rst-guide .cap{ color:#bbb; white-space:nowrap; }
+.rst-guide button{ flex:none; width:32px; height:32px; border:0; border-radius:16px; background:rgba(255,255,255,.12); color:#fff; font-size:20px; line-height:1; cursor:pointer; }
+.rst-guide button:hover{ background:rgba(255,255,255,.24); }
+.rst-guide select{ min-width:0; max-width:360px; height:32px; padding:0 8px; border:0; border-radius:16px; background:#fff; color:#222; font:inherit; }
+.rst-guide .n{ color:#bbb; white-space:nowrap; padding-right:8px; }
+
+@media (max-width:479px){ .rst-guide .cap, .rst-guide .n{ display:none; } .rst-guide{ padding:0 4px; } }
+/* 鎖名單時未填寫的旅客：灰字（同 Figma 17） */
+.rst-nm.nil{ color:var(--lion-slate-200); }
+
+/* ════════ 光箱上方原型說明區：情境列＋規則說明（正式開發移除） ════════ */
+.rst-ptop{ position:fixed; top:12px; left:50%; transform:translateX(-50%); z-index:2600; display:flex; flex-direction:column; align-items:center; gap:8px; width:1000px; max-width:calc(100% - 24px); }
+.rst-ptop[hidden]{ display:none; }
+.rst-rule{ align-self:stretch; padding:12px 16px; border-radius:8px; background:rgba(34,34,34,.92); color:#fff; font-size:14px; line-height:22px; }
+.rst-rule b{ color:#FFC98F; font-weight:700; }
+.rst-rule ul{ margin:4px 0 0; padding-left:20px; }
+/* 說明區開著時：光箱與提示訊息往下讓開（高度由 JS 量測寫入 --rst-top） */
+.rst.has-ptop .rst-mask.is-on{ padding-top:calc(var(--rst-top, 0px) + 24px); }
+.rst.has-ptop .rst-mdl{ max-height:calc(100vh - var(--rst-top, 0px) - 36px); max-height:calc(var(--rst-vh, 100dvh) - var(--rst-top, 0px) - 36px); }
+.rst.has-ptop .rst-toast{ top:calc(var(--rst-top, 0px) + 32px); }
+@media (max-width:980px){ .rst-rule{ font-size:12px; line-height:20px; padding:8px 12px; } }
+
+/* 2026/11/12 名單最後一欄「操作」：姓名不再當入口，改用按鈕（高 28、字 14/20、左右 12；M 左右 8） */
+.rst-t.paxl td.nm{ white-space:nowrap; }
+.rst-t.paxl .op{ width:88px; text-align:center !important; white-space:nowrap; }
+.rst-btn.sm.rst-op{ min-width:64px; height:28px; padding:0 12px; font-size:14px; line-height:20px; }
+@media (max-width:980px){
+  .rst-t.paxl .op{ width:72px; }
+  .rst-btn.sm.rst-op{ min-width:56px; padding:0 8px; }
+  .rst-t.paxl td.nm{ white-space:nowrap; }
+  .rst-t.paxl td.nm .rst-state{ display:block; margin-left:0; font-size:12px; line-height:20px; white-space:normal; }   /* M：狀態字放名字下一行 */
+}
+
+/* ════════ 2026/11/12 M 版 RWD：≤980 旅客名單、特殊需求改卡片；>980 維持 PC 表格（PC 不受影響） ════════ */
+.rst-mlist{ display:none; }
+@media (max-width:980px){
+  .rst-t.paxl, .rst-rq-bar, .rst-tw{ display:none; }
+  .rst-mlist{ display:flex; flex-direction:column; gap:8px; }
+  .rst-mlist.req{ margin-top:24px; }
+  /* 區塊標題：16/24 Bold，新增特殊需求放標題右側 */
+  .rst-msec{ display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:32px; }
+  .rst-msec .t{ font-size:16px; line-height:24px; font-weight:700; }
+  .rst-msec .rst-btn{ flex:none; height:32px; }
+  .rst-mhint{ margin:0; color:var(--lion-slate-200); font-size:12px; line-height:20px; }
+  /* 卡片：外框 #DDD、圓角 8、內距 12、列距 4；寬度跟容器，不會水平捲動 */
+  .rst-mc{ display:flex; flex-direction:column; gap:4px; min-width:0; padding:12px; border:1px solid var(--lion-stone-300); border-radius:8px; background:#fff; }
+  .rst-mc .r1{ display:flex; align-items:center; gap:8px; min-height:32px; margin-bottom:4px; }
+  .rst-mc .r1 .no{ flex:none; min-width:24px; height:24px; padding:0 4px; border-radius:4px; background:var(--lion-nature-500); font-size:12px; line-height:24px; text-align:center; }
+  .rst-mc .r1 .nm{ flex:1 1 auto; min-width:0; font-weight:700; overflow-wrap:anywhere; }
+  .rst-mc .r1 .nm .rst-state{ display:block; margin:0; font-weight:400; }
+  .rst-mc .r1 .rst-op{ flex:none; height:32px; min-width:64px; }   /* 觸控範圍高 32 */
+  .rst-mc .r{ display:grid; grid-template-columns:96px 1fr; gap:12px; font-size:14px; line-height:22px; }
+  .rst-mc .r .k{ color:var(--lion-slate-300); }
+  .rst-mc .r .v{ min-width:0; overflow-wrap:anywhere; white-space:pre-wrap; }   /* 長文字完整換行 */
+  .rst-mc .r .v .rst-rst{ white-space:nowrap; max-width:100%; overflow:hidden; text-overflow:ellipsis; }
+  .rst-mc .r2{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .rst-mc .r2 .r{ grid-template-columns:auto 1fr; }
+  .rst-mc .nil{ color:var(--lion-slate-200); }
+}
+
+/* 2026/11/12 旅客名單畫面沒有底部按鈕：底部按鈕區整塊不顯示（原本留白 32＋捲動陰影） */
+.rst-f:empty{ display:none; }
+
+/* 2026/11/12 需求表格規格同旅客名單：全部靠左、表頭 36、列 40、左右內距 12；需求狀態欄寬 168 不換行（最長「已需求但現場回覆為主」） */
+.rst-t.req th, .rst-t.req td{ text-align:left !important; }
+.rst-t.req th:nth-child(4){ width:168px; }
+.rst-t.req td:nth-child(4){ white-space:nowrap; }
+
+/* 2026/11/12 旅客名單：NO、分房（短數字、窄欄）置中，表頭跟著置中；其他欄位靠左 */
+.rst-t.paxl th.no, .rst-t.paxl td.no, .rst-t.paxl th.rm, .rst-t.paxl td.rm{ text-align:center !important; }
+
+/* 2026/11/12 需求狀態文字色：Lion CMS 設計系統 Badge 語意色（subtle-foreground），只上字色不加底 */
+.rst-st.ing{ color:var(--lion-orange-500); }   /* 處理中：Orange-500（使用者指定） */
+.rst-st.ok{ color:#579438; }   /* 完成-OK：#579438（使用者指定，Lion CMS success） */
+.rst-st.no{ color:var(--lion-red-500); }   /* 完成-不ok：Red-500（使用者指定） */
+
+/* 2026/11/12 M 卡片「編輯」：灰框太不明顯，改設計系統 Button Outline-Blue（同「護照上傳及辨識」），紅框保留給「新增特殊需求」 */
+.rst-mc .rst-btn.line.rst-op{ border-color:var(--lion-blue-500); color:var(--lion-blue-500); }
+.rst-mc .rst-btn.line.rst-op:hover{ background:var(--lion-blue-100); }
+
+/* 2026/11/12 M 版「護照上傳及辨識」：放在「旅客 N 大人」同一列右邊（Button M 高 32）；表單內那顆 M 版不顯示 */
+@media (max-width:980px){
+  .rst-pxh .rst-pp.in-h{ margin-left:auto; }
+}
+
+/* 2026/11/12 護照效期月曆：單月份；標頭「‹ [年份 下拉框] [月份 下拉框] ›」（年份在前）；外框 #DDD 圓角 8；前後月份日期灰字；選取日紅圓、區間淡紅底 */
+.rst-cal.pp{ width:auto; padding:16px; border:1px solid var(--lion-stone-300); border-radius:8px; box-shadow:0 4px 16px rgba(0,0,0,.08); }
+.rst-pcal-h{ display:flex; align-items:center; justify-content:space-between; height:40px; margin-bottom:8px; }
+.rst-pcal-h .ym{ display:flex; align-items:center; gap:8px; }
+.rst-pcal-h .nav{ width:32px; height:32px; flex:none; padding:0; border:0; border-radius:8px; background:none no-repeat center/16px 16px; cursor:pointer; }
+.rst-pcal-h .nav:hover{ background-color:var(--lion-nature-400); }
+/* 換月箭頭 Red-500（使用者指定）；年、月：下拉輸入框樣式（同欄位 Select：外框、圓角 8、右側箭頭），高 32；開啟用光箱的自訂下拉面板 */
+.rst-pcal-h .rst-pcal-sel{ width:auto; height:32px; padding:0 28px 0 8px; font-size:14px; line-height:22px; background-position:right 8px center; cursor:pointer; }
+.rst-pcal-h .rst-pcal-sel[data-cal="y"]{ min-width:96px; }
+.rst-pcal-h .rst-pcal-sel[data-cal="m"]{ min-width:72px; }
+.rst-pcal-w, .rst-pcal-g{ display:grid; grid-template-columns:repeat(7,40px); }
+.rst-pcal-w span{ height:32px; text-align:center; font-size:12px; line-height:32px; color:var(--lion-slate-300); }
+.rst-pcal-g > *{ height:40px; }
+.rst-pcal-g .d{ padding:0; border:0; background:none; font:inherit; cursor:pointer; }
+.rst-pcal-g .d > span{ display:flex; align-items:center; justify-content:center; width:40px; height:40px; border-radius:50%; font-size:14px; line-height:22px; color:var(--lion-slate-500); }
+.rst-pcal-g .d.out > span{ color:var(--lion-slate-200); }
+.rst-pcal-g .d:hover:not(:disabled) > span{ background:var(--lion-red-100); }
+.rst-pcal-g .d.in{ background:var(--lion-red-100); }
+.rst-pcal-g .d.has-r{ background:linear-gradient(to right, transparent 50%, var(--lion-red-100) 50%); }
+.rst-pcal-g .d.has-l{ background:linear-gradient(to left, transparent 50%, var(--lion-red-100) 50%); }
+.rst-pcal-g .d.st > span, .rst-pcal-g .d.ed > span, .rst-pcal-g .d.st:hover > span, .rst-pcal-g .d.ed:hover > span{ background:var(--lion-red-500); color:#fff; }
+.rst-pcal-g .d:disabled{ cursor:not-allowed; }
+.rst-pcal-g .d:disabled > span{ color:var(--lion-stone-400); }
+
+/* 2026/11/12 icon 一律用設計系統 Icon（Figma 2024_雄獅設計系統 21071:3328，SVG 在 figma/ds/）；
+   行內 icon 用 mask 吃文字顏色（currentColor），尺寸 16；mask 用 data URI（file:// 開啟時外部 SVG 當 mask 會被瀏覽器擋） */
+.ds-ico{ display:inline-block; flex:none; width:16px; height:16px; vertical-align:-3px; background-color:currentColor; -webkit-mask:no-repeat center/16px 16px; mask:no-repeat center/16px 16px; }
+.ds-info{ -webkit-mask-image:url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M8 6.47656C8.41421 6.47656 8.75 6.81235 8.75 7.22656V11.248C8.75 11.6623 8.41421 11.998 8 11.998C7.58579 11.998 7.25 11.6623 7.25 11.248V7.22656C7.25 6.81235 7.58579 6.47656 8 6.47656Z' fill='%23222222'/%3E%3Cpath d='M8.75 4.74805C8.75 5.16226 8.41421 5.49805 8 5.49805C7.58579 5.49805 7.25 5.16226 7.25 4.74805C7.25 4.33383 7.58579 3.99805 8 3.99805C8.41421 3.99805 8.75 4.33383 8.75 4.74805Z' fill='%23222222'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M8 1C11.865 1 15 4.135 15 8C15 11.865 11.865 15 8 15C4.135 15 1 11.866 1 8C1 4.134 4.135 1 8 1ZM8 2C4.691 2 2 4.691 2 8C2 11.309 4.691 14 8 14C11.309 14 14 11.309 14 8C14 4.691 11.309 2 8 2Z' fill='%23222222'/%3E%3C/svg%3E"); mask-image:url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M8 6.47656C8.41421 6.47656 8.75 6.81235 8.75 7.22656V11.248C8.75 11.6623 8.41421 11.998 8 11.998C7.58579 11.998 7.25 11.6623 7.25 11.248V7.22656C7.25 6.81235 7.58579 6.47656 8 6.47656Z' fill='%23222222'/%3E%3Cpath d='M8.75 4.74805C8.75 5.16226 8.41421 5.49805 8 5.49805C7.58579 5.49805 7.25 5.16226 7.25 4.74805C7.25 4.33383 7.58579 3.99805 8 3.99805C8.41421 3.99805 8.75 4.33383 8.75 4.74805Z' fill='%23222222'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M8 1C11.865 1 15 4.135 15 8C15 11.865 11.865 15 8 15C4.135 15 1 11.866 1 8C1 4.134 4.135 1 8 1ZM8 2C4.691 2 2 4.691 2 8C2 11.309 4.691 14 8 14C11.309 14 14 11.309 14 8C14 4.691 11.309 2 8 2Z' fill='%23222222'/%3E%3C/svg%3E"); }
+.ds-id-card{ -webkit-mask-image:url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M5.75 6.49902C6.02669 6.49902 6.25098 6.83523 6.25098 7.25C6.25098 7.66477 6.02669 8.00098 5.75 8.00098C5.47331 8.00098 5.24902 7.66477 5.24902 7.25C5.24902 6.83523 5.47331 6.49902 5.75 6.49902Z' fill='%23222222'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M8.5 11.5312H3V5.01465H8.5V11.5312ZM4 10.5303H4.74805V9.49609C4.74805 8.94209 5.196 8.49414 5.75 8.49414C6.302 8.49414 6.75195 8.94209 6.75195 9.49609V10.5303H7.5V6.01465H4V10.5303Z' fill='%23222222'/%3E%3Cpath d='M13 10.5H9.5V9.5H13V10.5Z' fill='%23222222'/%3E%3Cpath d='M13 7.5H9.5V6.5H13V7.5Z' fill='%23222222'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M14 3C14.554 3 15 3.44799 15 4.00098V12.4971C15 13.053 14.554 13.501 14 13.501H2C1.44702 13.501 1.00004 13.053 1 12.4971V4.00293C1.00004 3.44896 1.44702 3 2 3H14ZM2 12.4961L14 12.498V4H2V12.4961Z' fill='%23222222'/%3E%3C/svg%3E"); mask-image:url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M5.75 6.49902C6.02669 6.49902 6.25098 6.83523 6.25098 7.25C6.25098 7.66477 6.02669 8.00098 5.75 8.00098C5.47331 8.00098 5.24902 7.66477 5.24902 7.25C5.24902 6.83523 5.47331 6.49902 5.75 6.49902Z' fill='%23222222'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M8.5 11.5312H3V5.01465H8.5V11.5312ZM4 10.5303H4.74805V9.49609C4.74805 8.94209 5.196 8.49414 5.75 8.49414C6.302 8.49414 6.75195 8.94209 6.75195 9.49609V10.5303H7.5V6.01465H4V10.5303Z' fill='%23222222'/%3E%3Cpath d='M13 10.5H9.5V9.5H13V10.5Z' fill='%23222222'/%3E%3Cpath d='M13 7.5H9.5V6.5H13V7.5Z' fill='%23222222'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M14 3C14.554 3 15 3.44799 15 4.00098V12.4971C15 13.053 14.554 13.501 14 13.501H2C1.44702 13.501 1.00004 13.053 1 12.4971V4.00293C1.00004 3.44896 1.44702 3 2 3H14ZM2 12.4961L14 12.498V4H2V12.4961Z' fill='%23222222'/%3E%3C/svg%3E"); }
+.ds-check{ -webkit-mask-image:url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath  d='M11.501 5L6.828 9.556L3.91 6.695L3 7.623L6.372 10.93C6.498 11.053 6.663 11.116 6.827 11.116C6.991 11.116 7.154 11.053 7.281 10.93L12.409 5.93L11.501 5Z' fill='%23222222'/%3E%3C/svg%3E"); mask-image:url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath  d='M11.501 5L6.828 9.556L3.91 6.695L3 7.623L6.372 10.93C6.498 11.053 6.663 11.116 6.827 11.116C6.991 11.116 7.154 11.053 7.281 10.93L12.409 5.93L11.501 5Z' fill='%23222222'/%3E%3C/svg%3E"); }
+.ds-left{ -webkit-mask-image:url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath  d='M10.4199 11.58L9.57153 12.4286L5.57022 8.42862C5.33581 8.19429 5.33581 7.81429 5.57022 7.57996L9.57153 3.57996L10.4199 4.42862L6.84308 8.00429L10.4199 11.58Z' fill='%23222222'/%3E%3C/svg%3E"); mask-image:url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath  d='M10.4199 11.58L9.57153 12.4286L5.57022 8.42862C5.33581 8.19429 5.33581 7.81429 5.57022 7.57996L9.57153 3.57996L10.4199 4.42862L6.84308 8.00429L10.4199 11.58Z' fill='%23222222'/%3E%3C/svg%3E"); }
+.ds-right{ -webkit-mask-image:url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath  d='M5.58008 4.42004L6.42847 3.57138L10.4298 7.57138C10.6642 7.80571 10.6642 8.18571 10.4298 8.42004L6.42847 12.42L5.58008 11.5714L9.15692 7.99571L5.58008 4.42004Z' fill='%23222222'/%3E%3C/svg%3E"); mask-image:url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath  d='M5.58008 4.42004L6.42847 3.57138L10.4298 7.57138C10.6642 7.80571 10.6642 8.18571 10.4298 8.42004L6.42847 12.42L5.58008 11.5714L9.15692 7.99571L5.58008 4.42004Z' fill='%23222222'/%3E%3C/svg%3E"); }
+.ds-left-b{ -webkit-mask-image:url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M7.20325 7.99786L10.78 4.42225L9.57814 3.21997L5.40003 7.39672C5.06795 7.72869 5.06795 8.26703 5.40003 8.599L9.57814 12.7757L10.78 11.5735L7.20325 7.99786Z' fill='%23222222'/%3E%3C/svg%3E"); mask-image:url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M7.20325 7.99786L10.78 4.42225L9.57814 3.21997L5.40003 7.39672C5.06795 7.72869 5.06795 8.26703 5.40003 8.599L9.57814 12.7757L10.78 11.5735L7.20325 7.99786Z' fill='%23222222'/%3E%3C/svg%3E"); }
+.ds-right-b{ -webkit-mask-image:url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M8.79675 8.00214L5.21997 11.5778L6.42186 12.78L10.6 8.60328C10.932 8.27131 10.932 7.73297 10.6 7.401L6.42185 3.22425L5.21997 4.42653L8.79675 8.00214Z' fill='%23222222'/%3E%3C/svg%3E"); mask-image:url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M8.79675 8.00214L5.21997 11.5778L6.42186 12.78L10.6 8.60328C10.932 8.27131 10.932 7.73297 10.6 7.401L6.42185 3.22425L5.21997 4.42653L8.79675 8.00214Z' fill='%23222222'/%3E%3C/svg%3E"); }
+.rst-pcal-h .nav{ display:flex; align-items:center; justify-content:center; color:var(--lion-red-500); }
+.rst-cal-nav{ display:inline-flex; align-items:center; justify-content:center; }
+.rst-rqf-f .note .ds-ico{ margin-right:4px; color:var(--lion-blue-500); }
+
+/* 2026/11/12「ⓘ 範例」：icon 跟文字同為藍色（不吃必填 * 的紅色 .rst-lbl i）；「範例」加虛線底線（同 Figma） */
+.rst-lbl .eg{ display:inline-flex; align-items:center; gap:4px; }
+.rst-lbl .eg i.ds-ico{ margin-left:0; color:inherit; }
+.rst-lbl .eg u{ text-decoration:none; border-bottom:1px dashed currentColor; line-height:18px; }
+
+/* 2026/11/12 錯誤提示字：輸入框下方「*請輸入／請選擇＋欄位」，Red-500；輸入框有 .is-err 才顯示 */
+/* 錯誤提示（同 Figma Input/錯誤提示）：字 14/22，外框高固定 20 不被撐高；「*」獨立、與提示字間距 2；輸入框到提示列 4 */
+.rst-errmsg{ display:none; align-items:center; gap:2px; height:20px; margin-top:4px; font-size:14px; line-height:22px; color:var(--lion-red-500); text-align:left; white-space:nowrap; }
+.rst-errmsg i{ font-style:normal; }
+.rst-inp.is-err + .rst-errmsg{ display:flex; }
+.rst-pair > div{ min-width:0; }
+
+/* 2026/11/12 護照上傳及辨識 icon：設計系統 Order/Download（同現行站上的上傳圖示） */
+.ds-download{ -webkit-mask-image:url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M8.5 4V8.18164L9.39648 7.28906L10.1035 7.99805L8.36328 9.72754C8.26528 9.82554 8.13777 9.87402 8.00977 9.87402C7.88184 9.87397 7.75517 9.82546 7.65723 9.72852L5.89746 7.98047L6.60254 7.27148L7.5 8.16309V4H8.5Z' fill='%23222222'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M13 10H14V15H2V10H3L3.00781 1H13V10ZM3 14H13V11H11.0225C11.0225 12.546 10.1168 13.3145 9.00684 13.3145H6.96973C5.85885 13.3143 4.95703 12.5159 4.95703 11H3V14ZM4.00195 10H5.95703V11.2998C5.95703 11.8617 6.41185 12.3153 6.96973 12.3154H9.00586C9.56586 12.3154 10.0215 11.8618 10.0215 11.2998V10H12V1.98828H4.00684L4.00195 10Z' fill='%23222222'/%3E%3C/svg%3E"); mask-image:url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M8.5 4V8.18164L9.39648 7.28906L10.1035 7.99805L8.36328 9.72754C8.26528 9.82554 8.13777 9.87402 8.00977 9.87402C7.88184 9.87397 7.75517 9.82546 7.65723 9.72852L5.89746 7.98047L6.60254 7.27148L7.5 8.16309V4H8.5Z' fill='%23222222'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M13 10H14V15H2V10H3L3.00781 1H13V10ZM3 14H13V11H11.0225C11.0225 12.546 10.1168 13.3145 9.00684 13.3145H6.96973C5.85885 13.3143 4.95703 12.5159 4.95703 11H3V14ZM4.00195 10H5.95703V11.2998C5.95703 11.8617 6.41185 12.3153 6.96973 12.3154H9.00586C9.56586 12.3154 10.0215 11.8618 10.0215 11.2998V10H12V1.98828H4.00684L4.00195 10Z' fill='%23222222'/%3E%3C/svg%3E"); }
+
+/* 2026/11/12 入名單光箱藍字一律 Blue-500（同 Figma）；滑過加深為 Blue-600 */
+.rst-rqlink:hover, .rst-link:hover{ color:var(--lion-blue-600); }
+
+/* 2026/11/12 M 卡片「編輯」：設計系統 Order/Pen icon＋文字，無外框、Blue-500（比框線按鈕輕，紅框保留給「新增特殊需求」）；點擊範圍高 32 */
+.ds-pen{ -webkit-mask-image:url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M4.85352 12.9833L3.42676 13.3662L2 13.747L2.76562 10.8935L4.85352 12.9833Z' fill='%23222222'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M11.1152 2.42377C11.6812 1.8581 12.6714 1.85906 13.2363 2.42377C13.82 3.0097 13.82 3.96091 13.2363 4.54487L5.72852 12.0527L3.60742 9.93158L11.1152 2.42377ZM12.5293 3.1308C12.3414 2.94309 12.0112 2.94313 11.8223 3.1308L5.02148 9.93158L5.72852 10.6386L12.5293 3.83784C12.725 3.64288 12.725 3.32573 12.5293 3.1308Z' fill='%23222222'/%3E%3C/svg%3E"); mask-image:url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M4.85352 12.9833L3.42676 13.3662L2 13.747L2.76562 10.8935L4.85352 12.9833Z' fill='%23222222'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M11.1152 2.42377C11.6812 1.8581 12.6714 1.85906 13.2363 2.42377C13.82 3.0097 13.82 3.96091 13.2363 4.54487L5.72852 12.0527L3.60742 9.93158L11.1152 2.42377ZM12.5293 3.1308C12.3414 2.94309 12.0112 2.94313 11.8223 3.1308L5.02148 9.93158L5.72852 10.6386L12.5293 3.83784C12.725 3.64288 12.725 3.32573 12.5293 3.1308Z' fill='%23222222'/%3E%3C/svg%3E"); }
+.rst-mc .r1 .rst-edit{ flex:none; display:inline-flex; align-items:center; gap:4px; height:32px; min-width:0; padding:0 4px; border:0; border-radius:8px; background:none; font:inherit; font-size:14px; line-height:22px; color:var(--lion-blue-500); cursor:pointer; }
+.rst-mc .r1 .rst-edit:hover{ color:var(--lion-blue-600); background:var(--lion-blue-100); }
+
+/* 2026/11/13 多行輸入框：錯誤提示在左、字數在右，同一排（列高 20，距輸入框 4） */
+.rst-ta-ft{ display:flex; align-items:center; gap:8px; min-height:20px; margin-top:4px; }
+.rst-ta-ft .rst-errmsg{ margin-top:0; }
+.rst-inp.is-err + .rst-ta-ft .rst-errmsg{ display:flex; }
+.rst-ta-ft .cnt{ margin-left:auto; line-height:20px; }
