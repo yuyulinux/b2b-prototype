@@ -296,7 +296,7 @@
 
 <!-- 原型用的方案切換器，正式開發時整塊移除 -->
 <div class="proto" id="proto">
-  <span class="cap">頁面</span><span class="sw pg"><a href="index.html" class="is-on">現行</a><a href="m-optimized.html" class="">手機優化</a><a href="lightbox-inventory.html">光箱盤點</a></span>
+  <span class="cap">訂單明細</span><span class="sw pg" id="odVer"><a href="?ver=1" data-ver="1">第一版</a><a href="?ver=2" data-ver="2" class="is-on">第二版</a></span>  <!-- 2026-12-04 光箱完成頁可切第一版／第二版 -->
 </div>
 
 
@@ -573,9 +573,20 @@
   var MAP = { HL: 'complete_HL時間_v2.html', HK: 'complete_v2.html', KK: 'complete_D合作團_v2.html' };  /* 2026-12-04 改用第二版（訂單狀態在上方） */
   /* 2026-12-04 四個情境都要點得到：指定訂單編號對應情境（HL＋時間＝有候補順位、HL＝無時間、HK＋時間＝有預計截止、KK） */
   var BY_NO = { '3-74382': 'complete_HL時間_v2.html', '3-74447': 'complete_B候補單_v2.html', '3-74391': 'complete_v2.html', '3-74455': 'complete_v2.html' };
+  /* 2026-12-04 版本切換：第一版＝原檔名（拿掉 _v2）、第二版＝_v2；網址 ?ver=1 可直接開第一版 */
+  var VER = /[?&]ver=1\b/.test(location.search) ? 1 : 2, curNo = null, curSt = null;
+  function file(no, st) { var f = BY_NO[no] || MAP[st] || MAP.HL; return VER === 1 ? f.replace('_v2.html', '.html') : f; }
+  var verSw = document.getElementById('odVer');
+  function syncVer() { verSw.querySelectorAll('a').forEach(function (a) { a.classList.toggle('is-on', +a.dataset.ver === VER); }); }
+  syncVer();
+  verSw.addEventListener('click', function (e) {
+    var a = e.target.closest('a[data-ver]'); if (!a) return; e.preventDefault();
+    VER = +a.dataset.ver; syncVer(); history.replaceState(null, '', VER === 1 ? '?ver=1' : location.pathname);
+    if (curNo && mask.classList.contains('lbx-on')) fr.src = BASE + file(curNo, curSt) + '?myOrder=1&no=' + encodeURIComponent(curNo);  /* 光箱開著時直接換版 */
+  });
   var mask = document.getElementById('odMask'), fr = document.getElementById('odFrame'), ttl = document.getElementById('odTitle'), last = null;
   function open(no, st) {
-    last = document.activeElement; fr.src = BASE + (BY_NO[no] || MAP[st] || MAP.HL) + '?myOrder=1&no=' + encodeURIComponent(no);  /* 訂單編號連動到完成頁 */
+    last = document.activeElement; curNo = no; curSt = st; fr.src = BASE + file(no, st) + '?myOrder=1&no=' + encodeURIComponent(no);  /* 訂單編號連動到完成頁 */
     ttl.textContent = '訂單編號 ' + no;  /* 2026-12-04 使用者：標題改「訂單編號 3-xxxxx」 */ mask.classList.add('lbx-on'); document.documentElement.style.overflow = 'hidden';
     mask.querySelector('.od-mdl').focus({ preventScroll: true });  /* 焦點放面板，關閉鈕不出現焦點框 */
   }
