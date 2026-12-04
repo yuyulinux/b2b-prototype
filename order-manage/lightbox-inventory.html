@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>訂單列表光箱盤點｜雄獅 B2B</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{ --red:#e7262f; --line:#ddd; --ink:#222; --muted:#888; --blue:#3ea5d9; --page:#f4f4f6; }
+*{ box-sizing:border-box; }
+body{ margin:0; background:var(--page); color:var(--ink); font:14px/1.6 "Noto Sans TC",sans-serif; }
+.wrap{ max-width:1200px; margin:0 auto; padding:32px 16px 80px; }
+h1{ font-size:24px; margin:0 0 4px; }
+.sub{ color:var(--muted); margin:0 0 24px; }
+h2{ font-size:18px; margin:40px 0 12px; }
+
+/* 盤點總表 */
+.inv{ width:100%; border-collapse:collapse; background:#fff; border-radius:8px; overflow:hidden; }
+.inv th,.inv td{ padding:10px 12px; border-bottom:1px solid #eee; text-align:left; vertical-align:top; }
+.inv th{ background:#404644; color:#fff; font-weight:600; white-space:nowrap; }
+.inv td:first-child{ white-space:nowrap; font-weight:600; }
+.trig{ border-bottom:1px dashed #444; }
+.trig.blue{ color:var(--blue); border-color:var(--blue); }
+.trig.lk{ color:var(--blue); border:0; }
+.type{ display:inline-block; padding:0 8px; border-radius:10px; font-size:12px; white-space:nowrap; }
+.type.m{ background:#e8f3ff; color:#1f6fb8; }
+.type.f{ background:#fff1e0; color:#b46200; }
+.type.n{ background:#eee; color:#666; }
+.inv .go{ border:1px solid var(--ink); background:#fff; border-radius:4px; padding:2px 10px; font:inherit; font-size:13px; cursor:pointer; white-space:nowrap; }
+.inv .go:hover{ background:#f3f3f3; }
+.warn{ color:#c0392b; font-size:13px; }
+
+/* 兩種樣式規格 */
+.specs{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.spec{ background:#fff; border-radius:8px; padding:16px 20px; }
+.spec h3{ margin:0 0 8px; font-size:16px; }
+.spec dl{ display:grid; grid-template-columns:96px 1fr; gap:4px 12px; margin:0; }
+.spec dt{ color:var(--muted); }
+.spec dd{ margin:0; }
+.note{ background:#fff8e6; border-left:4px solid #f0b400; padding:12px 16px; border-radius:4px; margin-top:16px; }
+.note ul{ margin:4px 0 0; padding-left:20px; }
+
+@media (max-width:760px){ .specs{ grid-template-columns:1fr; } .inv{ display:block; overflow-x:auto; } }
+</style>
+<link rel="stylesheet" href="assets/lightbox-current.css?v=9">
+</head>
+<body>
+<div class="wrap">
+  <h1>訂單列表光箱盤點</h1>
+  <p class="sub">來源：現行 B2B 測試機「訂單管理 › 團體」列表第 1、2 頁共 19 筆，2026/11/03 盤點。點「開啟」看實際尺寸。</p>
+
+  <table class="inv">
+    <thead><tr><th>觸發點</th><th>所在欄位</th><th>開啟方式</th><th>光箱標題</th><th>寬度</th><th>內容 / 按鈕</th><th></th></tr></thead>
+    <tbody>
+      <tr><td><span class="trig lk">6-142061</span></td><td>訂單編號</td><td><span class="type f">Fancybox</span></td><td>（無，直接是訂單明細頁）</td><td>1020</td><td>內嵌整頁訂單明細，含防詐騙列、Logo、航班、人數…<div class="warn">iframe 把頁首防詐騙列、Logo 一起載入</div></td><td><button class="go" data-open="lb-order">開啟</button></td></tr>
+      <tr><td><span class="trig lk">價格說明</span></td><td>總金額</td><td><span class="type f">Fancybox</span></td><td>價格說明（以 TWD 計價）</td><td>1020</td><td>產品名稱、代碼、出發日期、訂金、身分說明、行程費用表／紅色「關閉」</td><td><button class="go" data-open="lb-price">開啟</button></td></tr>
+      <tr><td><span class="trig">自帶切結書</span></td><td>旅遊證件</td><td><span class="type m">Modal</span></td><td>證照自理、自帶切結書</td><td>690</td><td>訂單資訊表、證照名稱、證照狀態（自理／自帶，可複選）、旅客名單（全選＋旅客1…N）／「列印切結書」：名稱有填＋狀態≥1＋旅客≥1 才變紅可按</td><td><button class="go" data-open="lb-affidavit">開啟</button></td></tr>
+      <tr><td><span class="trig blue">留言</span></td><td>雄獅業務</td><td><span class="type m">Modal</span></td><td>新增留言＋訂單編號</td><td>690</td><td>留言對象（勾選業務）、留言內容／紅色「留言」</td><td><button class="go" data-open="lb-msg">開啟</button></td></tr>
+      <tr><td><span class="trig">行前說明會</span></td><td>相關文件</td><td><span class="type m">Modal</span></td><td>說明會資訊</td><td>790</td><td>表格：說明會時間、地點、備註＆視訊連結／無按鈕</td><td><button class="go" data-open="lb-seminar">開啟</button></td></tr>
+      <tr><td><span class="trig" style="color:#f08300;border:0">ⓢ可用旺來金</span></td><td>總金額</td><td><span class="type m">Modal</span></td><td>使用旺來金</td><td>790</td><td>尚餘金額、適用專案、本單可用金額、確認使用＋輸入金額／灰色「送出」</td><td><button class="go" data-open="lb-gold">開啟</button></td></tr>
+      <tr><td><span style="color:#999">ⓢ不適用旺來金</span></td><td>總金額（KK 單）</td><td><span class="type n">不可點</span></td><td colspan="3">灰字，不開光箱（第 2 頁盤點新增）</td><td></td></tr>
+      <tr><td><span class="trig">（客人姓名）</span></td><td>單別/來源（B2BC 單）</td><td><span class="type m">Modal</span></td><td>聯絡人資訊</td><td>888</td><td>表格：姓名、身分證字號、Email、聯絡電話、行動電話、傳真／無按鈕</td><td><button class="go" data-open="lb-contact">開啟</button></td></tr>
+      <tr><td><span class="trig blue">取消訂單</span></td><td>取消訂單</td><td><span class="type m">Modal</span></td><td colspan="3"><span class="warn">未開啟盤點：這個入口會進入取消流程，需確認後再開</span></td><td></td></tr>
+      <tr><td>T&amp;T卡／旺來卡</td><td>尚欠款</td><td><span class="type n">開新分頁</span></td><td colspan="3">不是光箱，開新分頁到付款頁 /order/payment（旺來卡依同一個元件推定）</td><td></td></tr>
+      <tr><td><span class="trig">契約書</span></td><td>相關文件</td><td><span class="type n">換頁</span></td><td colspan="3">不是光箱，連到 /order/law 契約書頁</td><td></td></tr>
+    </tbody>
+  </table>
+
+  <h2>付款情境（B2E＝2B 業務賣出的單）</h2>
+  <p class="sub" style="margin-bottom:12px">來源：Notion「付款規則」20230809 盤點，B2E 適用（排除 B2C 專用的折扣碼），共 28 種；淡藍底為使用補助款。</p>
+  <table class="inv">
+    <thead><tr><th>#</th><th>流程</th><th>付款範疇</th><th>是否立即付款</th><th>訂單狀態</th><th>可分期</th><th>拉單時間</th><th>折抵</th><th>其他規則</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>正流程</td><td>訂金</td><td>需立即付款</td><td>HK</td><td>否</td><td>4 小時</td><td>—</td><td></td></tr>
+      <tr style="background:#f7f9ff"><td>2</td><td>正流程</td><td>訂金</td><td>需立即付款</td><td>HK</td><td>否</td><td>4 小時</td><td>補助款</td><td>補助款不可抵扣訂金</td></tr>
+      <tr><td>3</td><td>正流程</td><td>訂金</td><td>不需立即付款</td><td>HK</td><td>否</td><td>24 小時</td><td>—</td><td></td></tr>
+      <tr style="background:#f7f9ff"><td>4</td><td>正流程</td><td>訂金</td><td>不需立即付款</td><td>HK</td><td>否</td><td>24 小時</td><td>補助款</td><td>補助款不可抵扣訂金</td></tr>
+      <tr><td>5</td><td>正流程</td><td>全額</td><td>需立即付款</td><td>HK</td><td>是</td><td>4 小時</td><td>—</td><td></td></tr>
+      <tr style="background:#f7f9ff"><td>6</td><td>正流程</td><td>全額</td><td>需立即付款</td><td>HK</td><td>是</td><td>4 小時</td><td>補助款</td><td>補助款抵扣後，待付金額 3000 以上才可分期</td></tr>
+      <tr><td>7</td><td>正流程</td><td>全額</td><td>不需立即付款</td><td>HK</td><td>是</td><td>24 小時</td><td>—</td><td></td></tr>
+      <tr style="background:#f7f9ff"><td>8</td><td>正流程</td><td>全額</td><td>不需立即付款</td><td>HK</td><td>是</td><td>24 小時</td><td>補助款</td><td>補助款抵扣後，待付金額 3000 以上才可分期</td></tr>
+      <tr><td>9</td><td>再付款</td><td>已付訂＿尾款（全額）</td><td>—</td><td>KK</td><td>是</td><td>—</td><td>—</td><td></td></tr>
+      <tr style="background:#f7f9ff"><td>10</td><td>再付款</td><td>已付訂＿尾款（全額）</td><td>—</td><td>KK</td><td>是</td><td>—</td><td>補助款</td><td>補助款抵扣後，待付金額 3000 以上才可分期</td></tr>
+      <tr><td>11</td><td>再付款</td><td>已付訂＿尾款（部分）</td><td>—</td><td>KK</td><td>是</td><td>—</td><td>—</td><td></td></tr>
+      <tr style="background:#f7f9ff"><td>12</td><td>再付款</td><td>已付訂＿尾款（部分）</td><td>—</td><td>KK</td><td>是</td><td>—</td><td>補助款</td><td></td></tr>
+      <tr><td>13</td><td>再付款</td><td>未付訂＿尾款（全額）</td><td>需立即付款</td><td>HK</td><td>是</td><td>4 小時</td><td>—</td><td></td></tr>
+      <tr style="background:#f7f9ff"><td>14</td><td>再付款</td><td>未付訂＿尾款（全額）</td><td>需立即付款</td><td>HK</td><td>是</td><td>4 小時</td><td>補助款</td><td>補助款抵扣後，待付金額 3000 以上才可分期</td></tr>
+      <tr><td>15</td><td>再付款</td><td>未付訂＿尾款（全額）</td><td>不需立即付款</td><td>HK</td><td>是</td><td>24 小時</td><td>—</td><td></td></tr>
+      <tr style="background:#f7f9ff"><td>16</td><td>再付款</td><td>未付訂＿尾款（全額）</td><td>不需立即付款</td><td>HK</td><td>是</td><td>24 小時</td><td>補助款</td><td>補助款抵扣後，待付金額 3000 以上才可分期</td></tr>
+      <tr><td>17</td><td>再付款</td><td>未付訂＿尾款（部分）</td><td>需立即付款</td><td>HK</td><td>否</td><td>4 小時</td><td>—</td><td></td></tr>
+      <tr style="background:#f7f9ff"><td>18</td><td>再付款</td><td>未付訂＿尾款（部分）</td><td>需立即付款</td><td>HK</td><td>否</td><td>4 小時</td><td>補助款</td><td></td></tr>
+      <tr><td>19</td><td>再付款</td><td>未付訂＿尾款（部分）</td><td>不需立即付款</td><td>HK</td><td>否</td><td>24 小時</td><td>—</td><td></td></tr>
+      <tr style="background:#f7f9ff"><td>20</td><td>再付款</td><td>未付訂＿尾款（部分）</td><td>不需立即付款</td><td>HK</td><td>否</td><td>24 小時</td><td>補助款</td><td></td></tr>
+      <tr><td>21</td><td>再付款</td><td>未付訂＿尾款（全額）</td><td>需立即付款</td><td>KK</td><td>是</td><td>4 小時</td><td>—</td><td></td></tr>
+      <tr style="background:#f7f9ff"><td>22</td><td>再付款</td><td>未付訂＿尾款（全額）</td><td>需立即付款</td><td>KK</td><td>是</td><td>4 小時</td><td>補助款</td><td>補助款抵扣後，待付金額 3000 以上才可分期</td></tr>
+      <tr><td>23</td><td>再付款</td><td>未付訂＿尾款（全額）</td><td>不需立即付款</td><td>KK</td><td>是</td><td>24 小時</td><td>—</td><td></td></tr>
+      <tr style="background:#f7f9ff"><td>24</td><td>再付款</td><td>未付訂＿尾款（全額）</td><td>不需立即付款</td><td>KK</td><td>是</td><td>24 小時</td><td>補助款</td><td>補助款抵扣後，待付金額 3000 以上才可分期</td></tr>
+      <tr><td>25</td><td>再付款</td><td>未付訂＿尾款（部分）</td><td>需立即付款</td><td>KK</td><td>否</td><td>4 小時</td><td>—</td><td></td></tr>
+      <tr style="background:#f7f9ff"><td>26</td><td>再付款</td><td>未付訂＿尾款（部分）</td><td>需立即付款</td><td>KK</td><td>否</td><td>4 小時</td><td>補助款</td><td></td></tr>
+      <tr><td>27</td><td>再付款</td><td>未付訂＿尾款（部分）</td><td>不需立即付款</td><td>KK</td><td>否</td><td>24 小時</td><td>—</td><td></td></tr>
+      <tr style="background:#f7f9ff"><td>28</td><td>再付款</td><td>未付訂＿尾款（部分）</td><td>不需立即付款</td><td>KK</td><td>否</td><td>24 小時</td><td>補助款</td><td></td></tr>
+    </tbody>
+  </table>
+
+  <h2>訂單狀態代號</h2>
+  <table class="inv" style="max-width:820px">
+    <thead><tr><th>代號</th><th>意思</th><th>機位</th><th>付款</th><th>測試帳號</th></tr></thead>
+    <tbody>
+      <tr><td>HL</td><td>未付訂金</td><td>無法單憑代號確認</td><td>訂金未付</td><td>有</td></tr>
+      <tr><td>HK</td><td>有位尚未付錢</td><td>有</td><td>未付</td><td class="warn">沒有，待補測試單</td></tr>
+      <tr><td>KK</td><td>有位有付錢</td><td>有</td><td>已付</td><td>有</td></tr>
+      <tr><td>OB</td><td>先付錢排隊</td><td>等待中</td><td>已付</td><td class="warn">沒有，待補測試單</td></tr>
+    </tbody>
+  </table>
+
+  <h2>兩套光箱樣式</h2>
+  <div class="specs">
+    <div class="spec">
+      <h3>A｜Modal（5 個）</h3>
+      <dl>
+        <dt>寬度</dt><dd>690 / 790 / 888 三種</dd>
+        <dt>位置</dt><dd>距頂 20px，水平置中</dd>
+        <dt>外框</dt><dd>白底、圓角 5px、無陰影</dd>
+        <dt>遮罩</dt><dd>黑色 50%</dd>
+        <dt>標題</dt><dd>16px / 600 / #222，靠左</dd>
+        <dt>關閉</dt><dd>右上粗體 ×（框內）</dd>
+        <dt>內容</dt><dd>iframe 載入，灰底表頭表格</dd>
+        <dt>主按鈕</dt><dd>紅色實心或灰色停用，位置不一（置中／靠右）</dd>
+      </dl>
+    </div>
+    <div class="spec">
+      <h3>B｜Fancybox（2 個）</h3>
+      <dl>
+        <dt>寬度</dt><dd>1020</dd>
+        <dt>位置</dt><dd>垂直置中</dd>
+        <dt>外框</dt><dd>#F9F9F9 外框 15px、圓角 4px</dd>
+        <dt>遮罩</dt><dd>黑色半透明</dd>
+        <dt>標題</dt><dd>紅色左邊條＋粗體（價格說明）；訂單明細無標題</dd>
+        <dt>關閉</dt><dd>右上框外黑色圓形 ×＋底部紅色「關閉」</dd>
+        <dt>內容</dt><dd>iframe 載入</dd>
+      </dl>
+    </div>
+  </div>
+
+  <div class="note"><b>盤點發現的不一致</b>
+    <ul>
+      <li>同一列表混用兩套光箱：關閉鈕位置、外框、垂直位置都不同。</li>
+      <li>Modal 有三種寬度（690／790／888），內容量差不多的也不同寬。</li>
+      <li>主按鈕位置不一：留言置中、列印切結書與送出靠右。</li>
+      <li>訂單明細 iframe 載入整頁，光箱裡又出現防詐騙列與 Logo。</li>
+      <li>入口樣式不一：黑字虛線、藍字虛線、藍字無底線、橘色圖示文字。</li>
+    </ul>
+  </div>
+</div>
+
+<script src="assets/lightbox-current.js?v=5"></script>
+<script>
+document.querySelectorAll('[data-open]').forEach(function(b){ b.addEventListener('click', function(){ lbxOpen(b.dataset.open); }); });
+</script>
+</body>
+</html>
