@@ -554,7 +554,7 @@
 </script>
 <!-- 2026-12-04 訂單明細光箱：點訂單編號開啟團體訂購完成頁（?myOrder=1：隱藏 header 與訂購步驟條），PC 寬 990（2026-12-04 由 890 改，≥980 光箱內完成頁顯示 PC 版）、M 寬＝畫面−32 -->
 <div class="lbx od-lbx"><div class="lbx-mask" id="odMask"><div class="mdl od-mdl" role="dialog" aria-modal="true" aria-labelledby="odTitle" tabindex="-1">
-  <div class="mdl-h"><span class="lbx-t" id="odTitle">訂單編號</span></div>
+  <div class="mdl-h"><span class="lbx-t" id="odTitle">訂單明細</span></div>
   <button type="button" class="mdl-x" aria-label="關閉"><img src="assets/figma/ds/close-bold.svg" alt=""></button>
   <div class="mdl-b od-b"><iframe id="odFrame" title="訂單明細" src="about:blank"></iframe></div>
 </div></div></div>
@@ -587,7 +587,7 @@
   var mask = document.getElementById('odMask'), fr = document.getElementById('odFrame'), ttl = document.getElementById('odTitle'), last = null;
   function open(no, st) {
     last = document.activeElement; curNo = no; curSt = st; fr.src = BASE + file(no, st) + '?myOrder=1&no=' + encodeURIComponent(no);  /* 訂單編號連動到完成頁 */
-    ttl.textContent = '訂單編號 ' + no;  /* 2026-12-04 使用者：標題改「訂單編號 3-xxxxx」 */ mask.classList.add('lbx-on'); document.documentElement.style.overflow = 'hidden';
+    ttl.textContent = '訂單明細';  /* 2026-12-07 使用者：標題改回「訂單明細」（訂單編號在內容色帶上） */ mask.classList.add('lbx-on'); document.documentElement.style.overflow = 'hidden';
     mask.querySelector('.od-mdl').focus({ preventScroll: true });  /* 焦點放面板，關閉鈕不出現焦點框 */
   }
   function close() { mask.classList.remove('lbx-on'); document.documentElement.style.overflow = ''; fr.src = 'about:blank'; if (last) last.focus(); }
